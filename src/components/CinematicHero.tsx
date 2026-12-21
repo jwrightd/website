@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import HeroChessVideo from './HeroChessVideo';
 import HeroIntro from './HeroIntro';
 import HeroKnightEasterEgg from './HeroKnightEasterEgg';
-import HeroScrollScrub from './HeroScrollScrub';
+import StoryWorld from './StoryWorld';
 
 export default function CinematicHero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -40,7 +40,9 @@ export default function CinematicHero() {
   const knightPointerEvents = useTransform(scrollYProgress, (p) => (p > 0.9 ? 'none' : 'auto'));
   const cueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
-  if (scrub) return <HeroScrollScrub />;
+  // Roomy, motion-tolerant viewports get the scroll-world chess film as the intro;
+  // mobile and reduced-motion keep the static hero below.
+  if (scrub) return <StoryWorld embedded />;
 
   return (
     <section
