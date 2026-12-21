@@ -49,11 +49,35 @@ export const TERMINAL_BAR = '#0d1322';
 export const TERMINAL_TITLE = 'james wright · apex terminal';
 export const TERMINAL_DOTS = ['#ff5f57', '#febc2e', '#28c840'];
 
+/** Printed once, under the opening search. */
+const ABOUT_APEX: Line = [{ text: '# Apex is my C++ chess engine, compiled to WebAssembly. That search ran in this tab.', tone: 'dim' }];
+const CHIP = { background: 'rgba(13,19,34,0.94)', borderColor: 'rgba(134,180,255,0.3)', color: '#cfe0ff' } as const;
+
 const DEPTH = 12;
 const MAX_DEPTH = 14;
 const FEATURED = PROJECTS.filter((project) => project.featured);
 const BUTTONS = ['projects', 'experience', 'apex', 'whoami', 'resume', 'contact', 'help'];
-const NAMES = ['apex', 'cat', 'clear', 'contact', 'experience', 'help', 'ls', 'projects', 'resume', 'skills', 'whoami'];
+const NAMES = ['apex', 'cat', 'cd', 'clear', 'contact', 'exit', 'experience', 'help', 'ls', 'projects', 'resume', 'skills', 'whoami'];
+
+/** The parts of the page under the terminal, by the name a visitor would type. */
+const SECTIONS: Array<[name: string, id: string]> = [
+  ['about', 'about'],
+  ['projects', 'projects'],
+  ['experience', 'experience'],
+  ['quant', 'quant'],
+  ['skills', 'skills'],
+  ['background', 'background'],
+  ['contact', 'contact'],
+];
+
+/** Scroll the page to one of its sections. False when this page has no such section. */
+function jumpTo(id: string): boolean {
+  const target = document.getElementById(id);
+  if (!target) return false;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  return true;
+}
 
 /** The live game, kept by the scene and read here when a command needs it. */
 export interface GameState {
@@ -149,17 +173,59 @@ const HELP: Array<[label: string, about: string, run?: string]> = [
   ['skills', 'languages and tools'],
   ['apex', 'run my engine on this game'],
   ['apex <fen>', 'or on any position', 'apex startpos'],
-  ['apex log', "the search behind Apex's last move"],
+  ['apex log', 'the search behind its last move'],
   ['resume', 'open the résumé (PDF)'],
   ['contact', 'email, GitHub, LinkedIn'],
+  ['cd <section>', 'jump to that part of the page', 'cd'],
+  ['exit', 'leave for the page below'],
   ['clear', 'clear the screen'],
 ];
 
 const helpLines = (): Line[] =>
   HELP.map(([label, about, run]) => [
     { text: label, run: run ?? label },
-    { text: spaces(13 - label.length) + about, tone: 'text' },
+    { text: spaces(14 - label.length) + about, tone: 'text' },
   ]);
+
+/** From a command's summary to the full section further down the page. */
+const below = (id: string, ...rest: Seg[]): Line => [
+  { text: '↓ ', tone: 'dim' },
+  { text: `jump to the ${id} section`, href: `#${id}` },
+  ...rest,
+];
+
+/** How many rows of the screen some lines take once the long ones wrap. */
+const rowsOf = (lines: Line[], cols: number) =>
+  lines.reduce((rows, line) => rows + Math.max(1, Math.ceil(line.reduce((n, seg) => n + seg.text.length, 0) / cols)), 0);
+
+function goLines(query: string): Line[] {
+  const named = (name: string): Seg => ({ text: name, run: `cd ${name}` });
+  const list = SECTIONS.flatMap(([name], i): Seg[] => (i ? [{ text: '  ', tone: 'dim' }, named(name)] : [named(name)]));
+  const wanted = query.toLowerCase().replace(/^[#~./]+/, '').replace(/\/$/, '');
+  if (query === '..' || query === '-') return leaveLines();
+  if (!wanted) return [[{ text: 'usage: cd <section>', tone: 'dim' }], list];
+  const section = ['top', 'home', 'board'].includes(wanted)
+    ? (['the board', 'top'] as const)
+    : (SECTIONS.find(([name]) => name === wanted) ?? SECTIONS.find(([name]) => name.startsWith(wanted)));
+  if (!section) return [[{ text: `cd: ${query}: no such section. Try one of these:`, tone: 'warn' }], list];
+  if (!jumpTo(section[1])) return [[{ text: `cd: ${section[0]} is not on this page`, tone: 'warn' }]];
+  return [
+    [
+      { text: '→ ', tone: 'dim' },
+      { text: section[0], href: `#${section[1]}` },
+    ],
+  ];
+}
+
+function leaveLines(): Line[] {
+  if (!jumpTo('about')) return [[{ text: 'exit: there is nothing below the terminal on this page', tone: 'warn' }]];
+  return [
+    [
+      { text: 'The terminal stays here. ', tone: 'dim' },
+      { text: 'The rest of the site is below ↓', href: '#about' },
+    ],
+  ];
+}
 
 const whoLines = (cols: number): Line[] => [
   // On one line where it fits; a narrow screen would leave the last word on its own.
@@ -191,6 +257,9 @@ function projectLines(cols: number): Line[] {
       out.push(i === 0 ? [name, { text: gap + part, tone: 'text' }] : [{ text: spaces(nameWidth) + part, tone: 'text' }]);
     });
   }
+  out.push(
+    below('projects', ...(cols >= 56 ? ([{ text: '  ·  ', tone: 'dim' }, { text: 'all projects', href: '/projects' }] satisfies Seg[]) : [])),
+  );
   return out;
 }
 
@@ -250,6 +319,7 @@ function experienceLines(): Line[] {
       [{ text: role.focus, tone: 'text' }],
     );
   });
+  out.push([], below('experience'));
   return out;
 }
 
@@ -269,14 +339,19 @@ function skillLines(cols: number): Line[] {
       ]);
     });
   }
+  out.push(below('skills'));
   return out;
 }
 
-const contactLines = (): Line[] =>
-  CONTACT_METHODS.filter((method) => method.id !== 'resume').map((method) => [
-    { text: method.label.toLowerCase() + spaces(10 - method.label.length), tone: 'dim' },
-    { text: method.address, href: method.href },
-  ]);
+const contactLines = (): Line[] => [
+  ...CONTACT_METHODS.filter((method) => method.id !== 'resume').map(
+    (method): Line => [
+      { text: method.label.toLowerCase() + spaces(10 - method.label.length), tone: 'dim' },
+      { text: method.address, href: method.href },
+    ],
+  ),
+  below('contact'),
+];
 
 function resumeLines(opened: boolean): Line[] {
   const school = EDUCATION[0];
@@ -299,6 +374,10 @@ function complete(value: string): string | null {
     const hits = PROJECTS.filter((project) => project.id.startsWith(parts[1].toLowerCase()));
     return hits.length === 1 ? `${parts[0]} ${hits[0].id}` : null;
   }
+  if (parts.length === 2 && parts[0] === 'cd') {
+    const hits = SECTIONS.filter(([name]) => name.startsWith(parts[1].toLowerCase()));
+    return hits.length === 1 ? `cd ${hits[0][0]}` : null;
+  }
   return null;
 }
 
@@ -314,6 +393,21 @@ function Segment({ seg, onRun }: { seg: Seg; onRun: (command: string) => void })
       <button type="button" onClick={() => onRun(command)} className={`${LINK} decoration-dotted`} style={{ color }}>
         {seg.text}
       </button>
+    );
+  }
+  if (seg.href?.startsWith('#')) {
+    const id = seg.href.slice(1);
+    return (
+      <a
+        href={seg.href}
+        className={LINK}
+        style={{ color }}
+        onClick={(event) => {
+          if (jumpTo(id)) event.preventDefault();
+        }}
+      >
+        {seg.text}
+      </a>
     );
   }
   if (seg.href) {
@@ -334,9 +428,9 @@ function Segment({ seg, onRun }: { seg: Seg; onRun: (command: string) => void })
   return <span style={{ color }}>{seg.text}</span>;
 }
 
-function Row({ line, onRun, fixed = false }: { line: Line; onRun: (command: string) => void; fixed?: boolean }) {
+function Row({ line, onRun, fixed = false, entry }: { line: Line; onRun: (command: string) => void; fixed?: boolean; entry?: number }) {
   return (
-    <div className={fixed ? 'overflow-hidden whitespace-pre' : 'whitespace-pre-wrap break-words'}>
+    <div data-entry={entry} className={fixed ? 'overflow-hidden whitespace-pre' : 'whitespace-pre-wrap break-words'}>
       {line.length ? line.map((seg, i) => <Segment key={i} seg={seg} onRun={onRun} />) : '\u00a0'}
     </div>
   );
@@ -376,6 +470,10 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
   const timers = useRef<number[]>([]);
   const history = useRef<string[]>([]);
   const historyAt = useRef(-1);
+  /** The first line of the command being answered, so a long answer is read from its start. */
+  const block = useRef<number | null>(null);
+  /** Reading back: the output scrolls under the pointer. Otherwise the page does. */
+  const reading = useRef(false);
 
   useEffect(() => {
     alive.current = true;
@@ -406,6 +504,34 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
     entriesRef.current = [...entriesRef.current, ...lines.map((line) => ({ id: nextId.current++, line }))];
     setEntries(entriesRef.current);
   }, []);
+
+  // Where the output is scrolled to changes on scroll, not on render, so it lives on the DOM.
+  const setReading = useCallback((on: boolean) => {
+    reading.current = on;
+    if (scrollRef.current) scrollRef.current.style.overflowY = on ? 'auto' : 'hidden';
+    rootRef.current?.toggleAttribute('data-reading', on);
+  }, []);
+
+  const toPrompt = useCallback(() => {
+    setReading(false);
+    const el = scrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [setReading]);
+
+  const readBack = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el || el.scrollHeight <= el.clientHeight + 2) return;
+    setReading(true);
+    el.scrollTop = Math.max(0, el.scrollTop - el.clientHeight * 0.8);
+  }, [setReading]);
+
+  const onScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    rootRef.current?.toggleAttribute('data-above', el.scrollTop > 2);
+    // Back at the last line: the page takes the wheel again.
+    if (reading.current && el.scrollTop + el.clientHeight >= el.scrollHeight - 2) setReading(false);
+  }, [setReading]);
 
   /** A pause for effect: skipped once the visitor is waiting on a command of their own. */
   const wait = useCallback((ms: number) => {
@@ -494,6 +620,15 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
         case 'skills':
         case 'stack':
           return skillLines(colsRef.current);
+        case 'cd':
+        case 'goto':
+        case 'go':
+          return goLines(args.join(' '));
+        case 'exit':
+        case 'quit':
+        case 'logout':
+        case 'q':
+          return leaveLines();
         case 'clear':
         case 'cls':
           entriesRef.current = [];
@@ -522,6 +657,8 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
       pending.current++;
       queue.current = queue.current
         .then(async () => {
+          block.current = null;
+          toPrompt();
           if (how === 'auto') {
             for (let i = 1; i <= text.length; i++) {
               if (!alive.current) return;
@@ -534,6 +671,7 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
           const line = echo(text, colsRef.current);
           if (entriesRef.current.length || logShown.current) push([], line);
           else push(line);
+          block.current = nextId.current - 1;
           if (!text) return;
           if (history.current[history.current.length - 1] !== text) history.current.push(text);
           for (const out of await execute(text)) {
@@ -547,7 +685,7 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
           if (pending.current === 0) hurry.current = false;
         });
     },
-    [execute, push, wait],
+    [execute, push, toPrompt, wait],
   );
 
   useImperativeHandle(
@@ -566,7 +704,12 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
           setCols(metrics.cols);
         }
         queue.current = queue.current.then(() => wait(450));
-        submit('whoami', 'auto');
+        // A short screen has room for one opening command, and the hero has already said who this is.
+        const width = colsRef.current;
+        const rows = metrics && scrollRef.current ? Math.floor((scrollRef.current.clientHeight - 32) / metrics.lineHeight) : Infinity;
+        const log = logShown.current ? rowsOf([...logBlock(game.current.search, width), ABOUT_APEX], width) : 0;
+        const listing = 2 + rowsOf(projectLines(width), width);
+        if (log + 2 + rowsOf(whoLines(width), width) + listing + 2 <= rows) submit('whoami', 'auto');
         submit('ls projects/', 'auto');
       },
       setLive(on: boolean) {
@@ -594,8 +737,18 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
 
   useLayoutEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [entries, ghost, showLog, record, cols]);
+    if (!el || reading.current) return;
+    // An answer taller than the screen is read from its first line, not its last.
+    const first = block.current === null ? null : el.querySelector<HTMLElement>(`[data-entry="${block.current}"]`);
+    const top = first ? first.offsetTop - el.offsetTop - 12 : 0;
+    if (first && el.scrollHeight - top > el.clientHeight) {
+      setReading(true);
+      el.scrollTop = top;
+    } else {
+      el.scrollTop = el.scrollHeight;
+    }
+    rootRef.current?.toggleAttribute('data-above', el.scrollTop > 2);
+  }, [entries, ghost, showLog, record, cols, setReading]);
 
   const log = useMemo(() => logBlock(record, cols), [record, cols]);
   const shown = ghost ?? value;
@@ -625,6 +778,14 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
     } else if (event.key === 'l' && event.ctrlKey) {
       event.preventDefault();
       submit('clear', 'typed');
+    } else if (event.key === 'PageUp') {
+      event.preventDefault();
+      readBack();
+    } else if (event.key === 'PageDown' && scrollRef.current) {
+      event.preventDefault();
+      scrollRef.current.scrollTop += scrollRef.current.clientHeight * 0.8;
+    } else if (event.key === 'Escape') {
+      toPrompt();
     }
   };
 
@@ -639,8 +800,17 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
   const run = useCallback((command: string) => submit(command, 'auto'), [submit]);
 
   return (
-    <div ref={rootRef} data-term="root" className="relative flex h-full w-full flex-col font-mono" style={{ background: TERMINAL_BG }}>
-      <style>{'@keyframes term-blink{0%,55%{opacity:1}56%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.term-cursor{animation:none!important}}'}</style>
+    <div
+      ref={rootRef}
+      data-term="root"
+      data-live={live ? '' : undefined}
+      className="relative flex h-full w-full flex-col font-mono"
+      style={{ background: TERMINAL_BG }}
+    >
+      <style>
+        {'@keyframes term-blink{0%,55%{opacity:1}56%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.term-cursor{animation:none!important}}' +
+          '.term-chip{display:none}[data-live][data-above]:not([data-reading])>.term-chip-up,[data-live][data-reading]>.term-chip-down{display:block}'}
+      </style>
       <div
         data-term="bar"
         className="flex h-[38px] shrink-0 items-center gap-3 border-b px-4 text-[11.5px] lg:px-5"
@@ -652,31 +822,46 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
           ))}
         </span>
         <span className="truncate">{TERMINAL_TITLE}</span>
-        <span className="ml-auto hidden whitespace-nowrap sm:block">keep scrolling for the rest of the site ↓</span>
+        <a
+          href="#about"
+          className="ml-auto whitespace-nowrap transition-colors hover:text-[#cfe0ff]"
+          onClick={(event) => {
+            if (jumpTo('about')) event.preventDefault();
+          }}
+        >
+          <span className="hidden sm:inline">keep scrolling, or </span>exit<span className="hidden sm:inline"> to the rest of the site</span> ↓
+        </a>
       </div>
+
+      {/* The page scrolls under the pointer; the output scrolls only once it is asked to. */}
+      <button type="button" onClick={readBack} className="term-chip term-chip-up absolute right-4 top-[46px] z-[1] rounded-md border px-2.5 py-1 text-[11.5px]" style={CHIP}>
+        ↑ earlier output
+      </button>
+      <button type="button" onClick={toPrompt} className="term-chip term-chip-down absolute right-4 top-[46px] z-[1] rounded-md border px-2.5 py-1 text-[11.5px]" style={CHIP}>
+        ↓ back to the prompt
+      </button>
 
       {/* The gutter is reserved up front: a scrollbar appearing later would narrow lines already laid out. */}
       <div
         ref={scrollRef}
-        className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]"
+        className="min-h-0 flex-1 overflow-x-hidden overflow-y-hidden [scrollbar-gutter:stable]"
         style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.18) transparent' }}
         onClick={onBodyClick}
+        onScroll={onScroll}
       >
-        <div data-term="body" className="mx-auto w-full max-w-[1040px] px-5 pb-4 pt-4 text-[11.5px]/[18px] lg:px-10 lg:text-[13px]/[20px]">
+        {/* The same column as the page below, so the text lines up with it. */}
+        <div data-term="body" className="mx-auto w-full max-w-[1100px] px-6 pb-4 pt-4 text-[11.5px]/[18px] lg:text-[13px]/[20px]">
           <div role="log" aria-live="polite">
             {showLog && (
               <>
                 {log.map((line, i) => (
                   <Row key={i} line={line} onRun={run} fixed />
                 ))}
-                <Row
-                  line={[{ text: '# Apex is my C++ chess engine, compiled to WebAssembly. That search ran in this tab.', tone: 'dim' }]}
-                  onRun={run}
-                />
+                <Row line={ABOUT_APEX} onRun={run} />
               </>
             )}
             {entries.map((entry) => (
-              <Row key={entry.id} line={entry.line} onRun={run} />
+              <Row key={entry.id} entry={entry.id} line={entry.line} onRun={run} />
             ))}
           </div>
           <div className={`flex ${entries.length || showLog ? 'mt-[18px] lg:mt-[20px]' : ''}`}>
@@ -715,7 +900,7 @@ export default function ApexTerminal({ game, ref }: { game: RefObject<GameState>
       </div>
 
       <div data-term="footer" className="shrink-0 border-t" style={{ background: TERMINAL_BAR, borderColor: 'rgba(255,255,255,0.07)' }}>
-        <div className="mx-auto flex w-full max-w-[1040px] flex-wrap items-center gap-1.5 px-5 py-2.5 lg:px-10">
+        <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center gap-1.5 px-6 py-2.5">
           <span className="mr-1 text-[11px] uppercase tracking-[0.16em]" style={{ color: TONES.dim }}>
             Run
           </span>

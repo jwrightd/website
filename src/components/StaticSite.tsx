@@ -255,7 +255,7 @@ export default function StaticSite() {
         </SimpleSectionReveal>
 
         <SimpleSectionReveal>
-          <section className="grid gap-8 border-t py-10 md:grid-cols-2" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+          <section id="background" className="grid gap-8 border-t py-10 md:grid-cols-2" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
             <div aria-labelledby="education-h">
               <SectionHeading id="education-h" index={sectionIndex('background')} label="Background" title="Education" />
               <div className="flex flex-col gap-3">
