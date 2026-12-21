@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { LEETCODE_SECTION_ENABLED } from '@/data/leetcode';
 import { PROFILE } from '@/data/profile';
-import { EnterJamesOSButton } from './StaticSiteControls';
 
 const cardStyle = {
   borderColor: 'rgba(255,255,255,0.08)',
@@ -85,11 +84,24 @@ export default function SimpleSiteHeader() {
             >
               All projects
             </Link>
+            <Link
+              href="/story"
+              className="rounded-md border px-3 py-1.5 text-[12.5px]"
+              style={{ ...cardStyle, color: 'rgba(255,255,255,0.74)' }}
+            >
+              Story
+            </Link>
           </nav>
 
-          <EnterJamesOSButton className="rounded-md border px-3 py-1.5 text-[12.5px] font-medium transition-colors">
-            <span style={{ color: '#bcd4ff' }}>Interactive portfolio</span>
-          </EnterJamesOSButton>
+          {/* The interactive side of the site: the terminal the intro ends in. */}
+          <a
+            href="#terminal"
+            onClick={closeMenu}
+            className="rounded-md border px-3 py-1.5 font-mono text-[12px] font-medium transition-colors hover:bg-[rgba(134,180,255,0.12)]"
+            style={{ borderColor: 'rgba(134,180,255,0.3)', color: '#bcd4ff' }}
+          >
+            <span aria-hidden="true">&gt;_ </span>Terminal
+          </a>
 
           <button
             type="button"
@@ -145,6 +157,14 @@ export default function SimpleSiteHeader() {
               style={{ ...cardStyle, color: 'rgba(255,255,255,0.78)' }}
             >
               All projects
+            </Link>
+            <Link
+              href="/story"
+              onClick={closeMenu}
+              className="rounded-md border px-3 py-2.5 text-[13px]"
+              style={{ ...cardStyle, color: 'rgba(255,255,255,0.78)' }}
+            >
+              Story
             </Link>
           </div>
         </nav>

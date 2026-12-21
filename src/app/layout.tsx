@@ -57,7 +57,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const VIEW_MODE_BOOTSTRAP = `(function(){try{var d=document.documentElement;d.classList.add('js');var s=sessionStorage;if(s.getItem('jamesos:simple')!=='0'){d.classList.add('simple-view');}if(s.getItem('jamesos:booted')==='1'){d.classList.add('booted');}}catch(e){}})();`;
+// Marks the page as scripted before first paint, so the no-JavaScript fallbacks in
+// globals.css apply only when scripts are off. `simple-view` is the one view the
+// site has now; the class stays because older styles are written against it.
+const VIEW_MODE_BOOTSTRAP = `(function(){document.documentElement.classList.add('js','simple-view');})();`;
 
 const personJsonLd = {
   '@context': 'https://schema.org',

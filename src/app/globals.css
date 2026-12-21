@@ -41,11 +41,21 @@ body {
   isolation: isolate;
 }
 
-#simple-site > header,
 #simple-site > main,
 #simple-site > footer {
   position: relative;
   z-index: 1;
+}
+
+/* The header keeps the sticky positioning its own classes give it. It only
+   needs lifting above the grain layer and above the page that scrolls under it. */
+#simple-site > header {
+  z-index: 10;
+}
+
+/* In-page links land below the sticky header, which is 56px tall. */
+html:has(#simple-site) {
+  scroll-padding-top: 56px;
 }
 
 /* ── View-mode orchestration ───────────────────────────────
@@ -1114,6 +1124,30 @@ html:not(.js) .cine-reveal-stage {
 html:not(.js) .cine-reveal-line {
   position: static !important;
   padding: 28px 0;
+}
+
+/* The landing intro without JavaScript: no scroll film and no terminal, just
+   the name, the pitch and the links as an ordinary block. */
+html:not(.js) .desk-track {
+  height: auto !important;
+}
+
+html:not(.js) .desk-stage {
+  position: static !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html:not(.js) .desk-copy {
+  position: static !important;
+  transform: none !important;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+html:not(.js) .desk-js {
+  display: none !important;
 }
 
 /* Thin OS-style scrollbars */

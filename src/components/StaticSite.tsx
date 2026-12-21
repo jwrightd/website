@@ -11,8 +11,8 @@ import { PROFILE } from '@/data/profile';
 import { PROJECTS } from '@/data/projects';
 import { SKILLS } from '@/data/skills';
 
-import CinematicHero from './CinematicHero';
 import EditorialSectionLabel from './EditorialSectionLabel';
+import DeskHero from './hero/DeskHero';
 import ScrollPath from './ScrollPath';
 import ScrollTextReveal from './ScrollTextReveal';
 import SimpleAmbientGrainLayer from './SimpleAmbientGrainLayer';
@@ -91,7 +91,7 @@ export default function StaticSite() {
       <SimpleSiteHeader />
 
       <main id="main" className="pb-24">
-        <CinematicHero />
+        <DeskHero />
         <ScrollTextReveal />
 
         <div className="relative">
@@ -208,7 +208,7 @@ export default function StaticSite() {
         ) : null}
 
         {/* The former "Overview" section repeated the hero pitch a fourth time;
-            its content lives on in PROFILE for the JamesOS view. */}
+            its content lives on in PROFILE. */}
         <SimpleSectionReveal>
           <section id="resume" className="border-t py-8" style={{ borderColor: 'rgba(255,255,255,0.06)' }} aria-labelledby="resume-h">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

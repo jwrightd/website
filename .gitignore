@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Build inputs for public/engine/apex.wasm (contain private engine source)
+.apex-wasm/
+
+# Research notes and reports (working material, not site content)
+research_notes/
+reports/
