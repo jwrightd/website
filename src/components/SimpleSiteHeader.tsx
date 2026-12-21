@@ -47,7 +47,8 @@ export default function SimpleSiteHeader() {
       className="sticky top-0 z-10 border-b backdrop-blur"
       style={{ borderColor: 'rgba(255,255,255,0.07)', background: 'rgba(15,15,17,0.82)' }}
     >
-      <div className="mx-auto flex h-14 max-w-[1100px] items-center justify-between gap-3 px-6">
+      {/* As wide as the page below the intro, so the name sits over the rail's left edge. */}
+      <div className="mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-3 px-6 lg:px-8">
         <a href="#top" className="text-[14px] font-semibold tracking-tight" style={{ color: 'rgba(255,255,255,0.82)' }}>
           James Wright
         </a>

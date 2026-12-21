@@ -8,6 +8,7 @@ import { apexBestMove } from '@/lib/apex';
 
 import ApexTerminal, { type GameState, type TerminalHandle } from './ApexTerminal';
 import { START_FEN } from './apex-log';
+import { shareGame } from './game-link';
 
 /**
  * The landing intro. The name, the pitch and the links are plain markup and are
@@ -59,6 +60,12 @@ export default function DeskHero() {
   const reduced = useSyncExternalStore(watchReduced, isReduced, notReduced);
   const [failed, setFailed] = useState(false);
   const mode: Mode = failed ? 'flat' : reduced ? 'still' : 'film';
+
+  // The page below reads the game too: the board in its rail plays on from here.
+  useEffect(() => {
+    shareGame(game.current);
+    return () => shareGame(null);
+  }, []);
 
   // The scene: fetched on its own, so three.js never holds up the copy.
   useEffect(() => {
