@@ -195,14 +195,21 @@ export default function DeskHero() {
                       key={cta.id}
                       href={href}
                       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="rounded-lg border px-3.5 py-1.5 text-[13px] font-medium transition-colors"
+                      className="rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors sm:px-3.5"
                       style={
                         cta.tone === 'primary'
                           ? { background: 'var(--os-accent)', borderColor: 'var(--os-accent)', color: '#08101f' }
                           : { borderColor: 'rgba(255,255,255,0.12)', background: 'rgba(15,17,23,0.72)', color: 'rgba(255,255,255,0.82)' }
                       }
                     >
-                      {cta.label}
+                      {cta.shortLabel ? (
+                        <>
+                          <span className="sm:hidden">{cta.shortLabel}</span>
+                          <span className="hidden sm:inline">{cta.label}</span>
+                        </>
+                      ) : (
+                        cta.label
+                      )}
                     </a>
                   );
                 })}
@@ -210,7 +217,7 @@ export default function DeskHero() {
 
               {!flat && (
                 <div
-                  className="desk-js pointer-events-auto mt-6 max-w-[400px] font-mono text-[11.5px] leading-[1.6]"
+                  className="desk-js pointer-events-auto relative mt-6 max-w-[400px] font-mono text-[11.5px] leading-[1.6]"
                   style={{ color: 'rgba(255,255,255,0.72)' }}
                 >
                   <p ref={eyebrowRef} className="uppercase tracking-[0.2em]" style={{ color: 'var(--os-accent)' }}>
@@ -228,7 +235,8 @@ export default function DeskHero() {
                   <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full" style={{ background: '#1b2336' }} aria-hidden="true">
                     <div ref={evalRef} className="h-full transition-[width] duration-500" style={{ width: '50%', background: '#e9effd' }} />
                   </div>
-                  <div className="mt-3 flex min-h-[32px] items-center gap-3">
+                  {/* On a phone the button moves up beside the heading, so the copy stays clear of the board. */}
+                  <div className="mt-3 flex min-h-[32px] items-center gap-3 max-sm:absolute max-sm:-top-1 max-sm:right-0 max-sm:mt-0 max-sm:min-h-0">
                     <button
                       ref={resetRef}
                       type="button"
@@ -237,7 +245,7 @@ export default function DeskHero() {
                     >
                       New game
                     </button>
-                    <span ref={techRef} style={{ color: 'rgba(255,255,255,0.4)' }}>
+                    <span ref={techRef} className="max-sm:hidden" style={{ color: 'rgba(255,255,255,0.4)' }}>
                       Apex · C++ → WebAssembly · in this tab
                     </span>
                   </div>

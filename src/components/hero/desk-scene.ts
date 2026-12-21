@@ -15,7 +15,7 @@ import {
   type TerminalHandle,
 } from './ApexTerminal';
 import { START_FEN, TONES, logBlock, type SearchRecord } from './apex-log';
-import { loadKnight, pieceGeometry, type PieceType } from './pieces';
+import { loadKnight, loadPieces, type PieceSet, type PieceType } from './pieces';
 import { clamp01, createStage, ramp } from './stage';
 
 /**
@@ -228,6 +228,8 @@ export function mountDeskScene(parts: DeskParts): () => void {
     (ctx) => {
       const { scene, camera, renderer } = ctx;
       const narrow = stage.clientWidth <= 900;
+      /** Narrow enough that the engine's numbers have to be said in fewer words to stay on one line. */
+      const phone = stage.clientWidth < 480;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.localClippingEnabled = true;
@@ -409,8 +411,9 @@ export function mountDeskScene(parts: DeskParts): () => void {
       board.add(pieces);
       const meshAt: Array<THREE.Mesh | null> = new Array(128).fill(null);
       let knightGeometry: THREE.BufferGeometry | null = null;
+      let pieceSet: PieceSet | null = null;
       const geometryFor = (type: number) =>
-        type === KNIGHT ? (knightGeometry as THREE.BufferGeometry) : pieceGeometry(type as Exclude<PieceType, 2>);
+        type === KNIGHT ? (knightGeometry as THREE.BufferGeometry) : (pieceSet as PieceSet)[type as Exclude<PieceType, 2>];
 
       let position = new Position(START);
       const tweens: Tween[] = [];
@@ -424,6 +427,7 @@ export function mountDeskScene(parts: DeskParts): () => void {
       let opening = '';
       let lastSan = '';
       let lastSearch = '';
+      let lastBrief = '';
       let shownBeat = -1;
       /** The game in notation, and Apex's look at the starting position, for the terminal. */
       const sans: string[] = [];
@@ -439,7 +443,7 @@ export function mountDeskScene(parts: DeskParts): () => void {
       /** The engine's latest numbers. They stay up for the whole film. */
       const showStats = () => {
         if (!lastSan) setStats(opening || 'Make a move to see what the engine does with it.');
-        else setStats(shownBeat <= 0 ? lastSearch : `Apex played ${lastSan} · ${lastSearch}`);
+        else setStats(shownBeat <= 0 ? lastSearch : `Apex played ${lastSan} · ${phone ? lastBrief : lastSearch}`);
       };
 
       const clearSelection = () => {
@@ -563,8 +567,9 @@ export function mountDeskScene(parts: DeskParts): () => void {
         if (castle) slide(to > from ? from + 3 : from - 4, to > from ? from + 1 : from - 1, 0.35);
       };
 
-      const searchLine = (reply: { engineNodes: number; depth: number; elapsedMs: number }) =>
-        `${reply.engineNodes.toLocaleString('en-US')} positions · depth ${reply.depth} · ${Math.max(1, Math.round(reply.elapsedMs))} ms`;
+      const searchLine = (reply: { engineNodes: number; depth: number; elapsedMs: number }, brief = false) =>
+        `${reply.engineNodes.toLocaleString('en-US')} positions` +
+        (brief ? '' : ` · depth ${reply.depth} · ${Math.max(1, Math.round(reply.elapsedMs))} ms`);
 
       const engineTurn = async () => {
         setStatus('Apex is thinking…');
@@ -581,6 +586,7 @@ export function mountDeskScene(parts: DeskParts): () => void {
         const san = position.san(m);
         lastSan = san;
         lastSearch = searchLine(reply);
+        lastBrief = searchLine(reply, true);
         state.search = { ...searched, reply };
         showStats();
         setEval(-reply.score);
@@ -598,7 +604,7 @@ export function mountDeskScene(parts: DeskParts): () => void {
         const move = decodeMove(reply.move);
         const m = start.findMove(move.from, move.to, move.promo, move.castling);
         if (!m) return;
-        opening = `Apex would open ${start.san(m)} · ${searchLine(reply)}`;
+        opening = `Apex would open ${start.san(m)} · ${searchLine(reply, phone)}`;
         openingSearch = { fen: START, label: 'startpos', reply };
         if (!state.search) {
           state.search = openingSearch;
@@ -681,7 +687,7 @@ export function mountDeskScene(parts: DeskParts): () => void {
         publish();
         setUp();
         setStatus('New game.');
-        lastSan = lastSearch = '';
+        lastSan = lastSearch = lastBrief = '';
         showStats();
         setEval(0);
       };
@@ -772,9 +778,10 @@ export function mountDeskScene(parts: DeskParts): () => void {
       let particles: THREE.Points | null = null;
       let vertexCount = 0;
 
-      loadKnight().then((model) => {
+      Promise.all([loadKnight(), loadPieces()]).then(([model, set]) => {
         if (disposed) return;
         knightGeometry = model.geometry;
+        pieceSet = set;
         vertexCount = model.geometry.attributes.position.count;
         setUp();
         later(analyseOpening, still ? 200 : 1700);
@@ -822,6 +829,9 @@ export function mountDeskScene(parts: DeskParts): () => void {
         particles.frustumCulled = false;
         particles.visible = false;
         hero.add(particles);
+      }).catch(() => {
+        // The models did not arrive: the copy and the links are unaffected, so say so and stop.
+        if (!disposed) setStatus('The board failed to load. Everything else on the page works.');
       });
 
       // ── The camera's path, ending inside the monitor ────────────────────
@@ -868,6 +878,36 @@ export function mountDeskScene(parts: DeskParts): () => void {
       let lastCleared = 0;
       let shownOrigin: Origin | '' = '';
       let wide = true;
+      /** How far down the frame the board is drawn on a narrow screen, as a share of its height. */
+      let shift = 0.25;
+      const copyBox = parts.copy?.querySelector<HTMLElement>('.desk-copy') ?? null;
+      /**
+       * Where the game is watched from. On a wide screen the board sits beside
+       * the copy. On a narrow one the copy is a block at the top and the board
+       * takes what is left under it: centred in that room, and pulled back if
+       * the room is too short for it.
+       */
+      const framePlay = (width: number, height: number) => {
+        const aspect = width / height;
+        const half = Math.tan((camera.fov * Math.PI) / 360);
+        const fitsWidth = 10.4 / (2 * half * aspect * (wide ? 0.54 : 1));
+        let back = 1;
+        shift = 0.25;
+        if (!wide && copyBox) {
+          const used = copyBox.offsetTop + copyBox.offsetHeight;
+          const room = Math.max(160, height - used);
+          // Drawn to fit the width, the board and its pieces stand about 0.74 of that width tall.
+          const drawn = 0.74 * width * Math.min(1, fitsWidth / 12.6);
+          back = Math.min(1.6, Math.max(1, drawn / room));
+          shift = Math.min(0.4, Math.max(0.1, (used + room / 2) / height - 0.5));
+        }
+        const playRadius = Math.max(12.6, fitsWidth) * back;
+        keys[0].eye.copy(local(0, playRadius * 0.69, playRadius * 0.72));
+        keys[1].eye.copy(keys[0].eye);
+      };
+      // The copy grows and shrinks with its text, and the board has to keep clear of it.
+      const copyObserver = copyBox ? new ResizeObserver(() => framePlay(stage.clientWidth, stage.clientHeight)) : null;
+      if (copyBox) copyObserver?.observe(copyBox);
       const lampAim = new THREE.Vector3();
       const heroWorld = new THREE.Vector3();
 
@@ -877,9 +917,7 @@ export function mountDeskScene(parts: DeskParts): () => void {
           shownBeat = -1; // re-apply the copy for the new width
           const aspect = c.width / c.height;
           const half = Math.tan((camera.fov * Math.PI) / 360);
-          const playRadius = Math.max(12.6, 10.4 / (2 * half * aspect * (wide ? 0.54 : 1)));
-          keys[0].eye.copy(local(0, playRadius * 0.69, playRadius * 0.72));
-          keys[1].eye.copy(keys[0].eye);
+          framePlay(c.width, c.height);
           // Inside: the screen just filling the frame, whatever its shape.
           const distance = Math.min(SCREEN_H / 2 / half, SCREEN_W / 2 / (half * aspect)) * 0.96;
           insideEye.copy(SCREEN).addScaledVector(screenNormal, distance);
@@ -1029,7 +1067,7 @@ export function mountDeskScene(parts: DeskParts): () => void {
             c.width,
             c.height,
             c.width * (wide ? -0.2 : 0) * (1 - inside),
-            c.height * (wide ? 0 : -0.25) * (1 - inside),
+            c.height * (wide ? 0 : -shift) * (1 - inside),
             c.width,
             c.height,
           );
@@ -1127,6 +1165,7 @@ export function mountDeskScene(parts: DeskParts): () => void {
         dispose() {
           canvas.removeEventListener('pointerdown', onPointerDown);
           resetButton?.removeEventListener('click', reset);
+          copyObserver?.disconnect();
         },
       };
     },
