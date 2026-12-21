@@ -1,27 +1,6 @@
-import type { AppId } from '@/types';
 import { PROFILE } from '@/data/profile';
 
 export type StatAudience = 'swe' | 'quant' | 'both';
-export type AudienceLens = 'systems' | 'quant';
-
-export interface AudienceLensOption {
-  id: AudienceLens;
-  label: string;
-  description: string;
-}
-
-export const LENS_OPTIONS: AudienceLensOption[] = [
-  {
-    id: 'systems',
-    label: 'SWE / Systems',
-    description: 'Shipped products, pipelines, and platform work',
-  },
-  {
-    id: 'quant',
-    label: 'Quant / ML',
-    description: 'Math, modeling, research, and data rigor',
-  },
-];
 
 export interface Stat {
   id: string;
@@ -47,7 +26,7 @@ export const POSITIONING =
 export const HERO_PROOF =
   'Saynario (HackPrinceton) · MINGL bioRxiv co-author · Code+ SWE on STINGAR';
 
-/** Short tagline used for meta descriptions and the boot/wake line. */
+/** Short tagline used for meta descriptions and the positioning section. */
 export const TAGLINE =
   'Voice products, bioRxiv spatial proteomics, and 15M-row health data pipelines.';
 
@@ -156,9 +135,9 @@ export const MORE_STATS = STATS.filter((stat) => !stat.featured);
 export interface HeroCta {
   id: string;
   label: string;
-  /** App to open in the JamesOS shell, when used inside the desktop. */
-  app?: AppId;
-  /** Anchor target for the static / simple view. */
+  /** One word, for a phone, where all four have to share a row. */
+  shortLabel?: string;
+  /** Where on the page the button goes. */
   anchor?: string;
   /** External or file href (resume, mailto). */
   href?: string;
@@ -166,46 +145,10 @@ export interface HeroCta {
 }
 
 export const HERO_CTAS: HeroCta[] = [
-  { id: 'resume', label: 'View Resume', app: 'resume', anchor: '#resume', href: '/resume.pdf', tone: 'primary' },
-  { id: 'projects', label: 'Browse Projects', app: 'projects', anchor: '#projects', tone: 'secondary' },
+  { id: 'resume', label: 'View Resume', shortLabel: 'Resume', anchor: '#resume', href: '/resume.pdf', tone: 'primary' },
+  { id: 'projects', label: 'Browse Projects', shortLabel: 'Projects', anchor: '#projects', tone: 'secondary' },
   { id: 'github', label: 'GitHub', href: PROFILE.githubUrl, tone: 'secondary' },
-  { id: 'contact', label: 'Contact', app: 'contact', anchor: '#contact', tone: 'secondary' },
+  { id: 'contact', label: 'Contact', anchor: '#contact', tone: 'secondary' },
 ];
-
-export interface ProofPoint {
-  id: string;
-  label: string;
-  detail: string;
-  statId?: string;
-}
-
-export interface ProofGroup {
-  id: 'systems' | 'quant';
-  label: string;
-  points: ProofPoint[];
-}
 
 export const RECRUITER_PATH = 'Duke Math + CS \u201928 \u00b7 Software & ML';
-
-export const PROOF_GROUPS: ProofGroup[] = [
-  {
-    id: 'systems',
-    label: 'SWE / systems',
-    points: [
-      { id: 'icd10', statId: 'icd10', label: '1,000+ ICD-10 codes', detail: 'AI-assisted mapping on Gradient Health’s 15M+ row parquet dataset via DIIG' },
-      { id: 'stingar', label: 'Code+ summer SWE', detail: 'LLM honeypot prototyping and threat analysis on STINGAR' },
-      { id: 'hackathons', statId: 'hackathons', label: '2× hackathon winner', detail: 'Saynario + DataCrawl shipped builds' },
-      { id: 'cv', statId: 'cv', label: '90%+ CV accuracy', detail: 'real-time chess move detection' },
-    ],
-  },
-  {
-    id: 'quant',
-    label: 'Quant / ML',
-    points: [
-      { id: 'gpa', statId: 'gpa', label: '4.0 GPA', detail: 'Mathematics + Computer Science at Duke' },
-      { id: 'biorxiv', statId: 'biorxiv', label: 'bioRxiv co-author', detail: 'MINGL spatial proteomics package' },
-      { id: 'research', label: 'Neural CDE forecasting', detail: 'irregular longitudinal Alzheimer’s data' },
-      { id: 'chess', statId: 'lichess', label: 'CM / peak top-100 Lichess', detail: 'competitive chess and search depth' },
-    ],
-  },
-];

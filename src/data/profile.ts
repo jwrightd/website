@@ -1,10 +1,8 @@
-import type { AppId, ContactMethod, PortfolioReadme } from '@/types';
+import type { ContactMethod } from '@/types';
 
 export const PROFILE = {
   name: 'James Wright',
   subtitle: 'Mathematics and Computer Science · Duke University',
-  loginUsername: 'jwrightd',
-  loginPasswordMask: '••••••••••••',
   profilePhotoSrc: '/profile-photo.jpg',
   profilePhotoAlt: 'Portrait of James Wright',
   location: 'Durham, NC',
@@ -28,17 +26,6 @@ export const PROFILE = {
     'Concurrent roles at Code+, DIIG, Duke AML, and Hickey Lab during the academic year.',
   ],
 } as const;
-
-export const PRIMARY_RECRUITER_APPS: AppId[] = ['resume', 'projects', 'contact'];
-export const PRIMARY_WORKSPACE_APPS: AppId[] = ['resume', 'projects', 'contact'];
-
-export const JAMES_OS_README: PortfolioReadme = {
-  label: 'README.md',
-  summary: 'JamesOS is an interactive OS-style portfolio rather than a static landing page.',
-  description:
-    'The site is built to feel like opening a personal workspace: windows, launchers, focused apps, and a small desktop shell that lets recruiters or collaborators explore projects, resume details, and contact paths naturally.',
-  stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-};
 
 export const CONTACT_METHODS: ContactMethod[] = [
   {

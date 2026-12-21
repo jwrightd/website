@@ -58,9 +58,8 @@ export const viewport: Viewport = {
 };
 
 // Marks the page as scripted before first paint, so the no-JavaScript fallbacks in
-// globals.css apply only when scripts are off. `simple-view` is the one view the
-// site has now; the class stays because older styles are written against it.
-const VIEW_MODE_BOOTSTRAP = `(function(){document.documentElement.classList.add('js','simple-view');})();`;
+// globals.css apply only when scripts are off.
+const SCRIPTED_BOOTSTRAP = `document.documentElement.classList.add('js');`;
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -95,7 +94,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className="font-sans antialiased bg-[#080b14]">
-        <script dangerouslySetInnerHTML={{ __html: VIEW_MODE_BOOTSTRAP }} />
+        <script dangerouslySetInnerHTML={{ __html: SCRIPTED_BOOTSTRAP }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

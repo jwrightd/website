@@ -1,41 +1,3 @@
-export type AppId =
-  | 'about'
-  | 'resume'
-  | 'projects'
-  | 'research'
-  | 'experience'
-  | 'interests'
-  | 'contact'
-  | 'sysinfo';
-
-export interface WindowPosition {
-  x: number;
-  y: number;
-}
-
-export interface WindowSize {
-  width: number;
-  height: number;
-}
-
-export interface WindowState {
-  id: AppId;
-  isOpen: boolean;
-  isMinimized: boolean;
-  zIndex: number;
-  position: WindowPosition;
-  size: WindowSize;
-}
-
-export interface AppConfig {
-  id: AppId;
-  label: string;
-  iconName: string;
-  minSize: WindowSize;
-  defaultSize: WindowSize;
-  defaultPosition: WindowPosition;
-}
-
 export interface ProjectLink {
   label: string;
   href: string;
@@ -94,16 +56,6 @@ export interface Experience {
   /** Weekly time commitment when helpful for concurrent roles. */
   scope?: string;
   highlights?: string[];
-}
-
-export interface ResearchItem {
-  id: string;
-  title: string;
-  question: string;
-  methods: string[];
-  status: 'Ongoing' | 'Published' | 'In Progress' | 'Exploratory';
-  impact: string;
-  links?: ProjectLink[];
 }
 
 export interface Skill {
@@ -169,30 +121,4 @@ export interface ContactMethod {
   body: string;
   actionLabel: string;
   copyValue?: string;
-}
-
-export interface PortfolioReadme {
-  label: string;
-  summary: string;
-  description: string;
-  stack: string[];
-}
-
-export interface PersonalInterestLink {
-  label: string;
-  href: string;
-  kind: 'profile' | 'article' | 'result';
-}
-
-export interface PersonalInterest {
-  id: string;
-  name: string;
-  category: string;
-  status: string;
-  summary?: string;
-  overview: string;
-  recognition: string[];
-  notes?: string[];
-  accent: string;
-  links?: PersonalInterestLink[];
 }

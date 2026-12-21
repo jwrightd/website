@@ -1,55 +1,11 @@
 /**
  * Loader for Apex — my C++ chess engine — compiled to WebAssembly
- * (public/engine/apex.wasm). Runs one fixed-depth search in the browser and
- * returns everything the search did, as a tree.
+ * (public/engine/apex.wasm). Runs a fixed-depth search in the browser and
+ * returns the move it chose, with each deepening pass behind it.
  *
  * The module is a bare WASI "reactor": no Emscripten JS glue, just the exports
  * below and a handful of WASI imports, which are stubbed here.
  */
-
-/** One iterative-deepening pass. */
-export interface ApexIteration {
-  /** Tree nodes that existed when the pass finished. */
-  nodeCount: number;
-  /** The engine's node counter at that moment. */
-  engineNodes: number;
-  depth: number;
-  /** Centipawns from the side to move's point of view; see apexMate(). */
-  score: number;
-  /** Principal variation as raw engine moves. */
-  pv: number[];
-}
-
-/**
- * The search as a tree. Node 0 is the root. A node is one line of play (a
- * sequence of moves from the root); the engine revisits lines across passes and
- * re-searches, so nodes are indexed by the moment each line was FIRST examined.
- */
-export interface ApexTrace {
-  count: number;
-  parent: Int32Array;
-  /** Engine node counter when the line was first examined. */
-  stamp: Uint32Array;
-  /** Raw engine move (see decodeMove); 0 for a null move. */
-  move: Uint16Array;
-  /** Last score the search returned for the move, from the mover's side. */
-  score: Int16Array;
-  ply: Uint8Array;
-  /** 1 = only ever reached in quiescence, 2 = null move. */
-  flags: Uint8Array;
-  /** Iterative-deepening depth that first reached the line. */
-  iter: Uint8Array;
-  /** Legal moves in the position, or 255 if the main search never expanded it. */
-  legal: Uint8Array;
-  iterations: ApexIteration[];
-  depth: number;
-  engineNodes: number;
-  /** Wall time of an untraced run of the same search, in milliseconds. */
-  elapsedMs: number;
-}
-
-export const FLAG_QUIESCENCE = 1;
-export const FLAG_NULL = 2;
 
 const VALUE_MATE = 32000;
 
@@ -77,10 +33,7 @@ interface ApexExports {
   apex_init(hashMb: number): void;
   apex_fen_buffer(): number;
   apex_search(depth: number, trace: number): number;
-  apex_trace_count(): number;
-  apex_trace_nodes(): number;
   apex_iter_count(): number;
-  apex_iter_nodes(i: number): number;
   apex_iter_stamp(i: number): number;
   apex_iter_depth(i: number): number;
   apex_iter_score(i: number): number;
@@ -197,62 +150,4 @@ export async function apexBestMove(fen: string, depth: number): Promise<ApexRepl
     elapsedMs,
     passes,
   };
-}
-
-const nextTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
-
-/** Searches `fen` to `depth` plies and returns the recorded tree. */
-export async function runApex(fen: string, depth: number): Promise<ApexTrace> {
-  const engine = await loadEngine();
-  writeFen(engine, fen);
-
-  // Timed run without the recorder, then the same (deterministic) search again
-  // with it on. Separate tasks so neither blocks a frame for long.
-  await nextTask();
-  const started = performance.now();
-  const engineNodes = engine.apex_search(depth, 0);
-  const elapsedMs = performance.now() - started;
-  await nextTask();
-  engine.apex_search(depth, 1);
-
-  const count = engine.apex_trace_count();
-  const data = new DataView(engine.memory.buffer, engine.apex_trace_nodes(), count * 16);
-  const trace: ApexTrace = {
-    count,
-    parent: new Int32Array(count),
-    stamp: new Uint32Array(count),
-    move: new Uint16Array(count),
-    score: new Int16Array(count),
-    ply: new Uint8Array(count),
-    flags: new Uint8Array(count),
-    iter: new Uint8Array(count),
-    legal: new Uint8Array(count),
-    iterations: [],
-    depth,
-    engineNodes,
-    elapsedMs,
-  };
-  for (let i = 0; i < count; i++) {
-    const at = i * 16;
-    trace.parent[i] = data.getInt32(at, true);
-    trace.stamp[i] = data.getUint32(at + 4, true);
-    trace.move[i] = data.getUint16(at + 8, true);
-    trace.score[i] = data.getInt16(at + 10, true);
-    trace.ply[i] = data.getUint8(at + 12);
-    trace.flags[i] = data.getUint8(at + 13);
-    trace.iter[i] = data.getUint8(at + 14);
-    trace.legal[i] = data.getUint8(at + 15);
-  }
-  for (let i = 0; i < engine.apex_iter_count(); i++) {
-    const pv: number[] = [];
-    for (let j = 0; j < engine.apex_iter_pvlen(i); j++) pv.push(engine.apex_iter_pv(i, j));
-    trace.iterations.push({
-      nodeCount: engine.apex_iter_nodes(i),
-      engineNodes: engine.apex_iter_stamp(i),
-      depth: engine.apex_iter_depth(i),
-      score: engine.apex_iter_score(i),
-      pv,
-    });
-  }
-  return trace;
 }
