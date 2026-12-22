@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 import { EXPERIENCE } from '@/data/experience';
+import { PROJECTS } from '@/data/projects';
 
 import About from './About';
 import { SectionHead } from './Command';
@@ -106,7 +107,7 @@ export default function SiteBody({ axis, year, leetcode }: Props) {
                 id="experience-h"
                 command="git log --graph experience/"
                 title="Experience"
-                note={`${EXPERIENCE.length} roles, most of them at once. Each bar is labelled with the weekly commitment alongside coursework.`}
+                note={`${EXPERIENCE.filter((role) => role.status === 'Active').length} roles running side by side. Each bar is labelled with the main project there.`}
               />
               <Roles axis={axis} />
             </section>
@@ -117,10 +118,10 @@ export default function SiteBody({ axis, year, leetcode }: Props) {
                   id="projects-h"
                   command="ls -l projects/"
                   title="Selected work"
-                  note={`${INDEX_PROJECTS.length} projects. Click a row for the story, or the arrow for the full write-up.`}
+                  note={`${INDEX_PROJECTS.length} of ${PROJECTS.length} projects. Click a row for the story, or the arrow for the full write-up.`}
                 />
                 <Link href="/projects" className="mb-8 text-[13px] font-semibold" style={{ color: '#c7d9ff' }}>
-                  All projects →
+                  All {PROJECTS.length} projects →
                 </Link>
               </div>
               <ProjectIndex />

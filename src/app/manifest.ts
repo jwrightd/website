@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'James Wright',
     short_name: 'James Wright',
-    description: 'Portfolio for James Wright — Duke Math + CS, software engineer and ML researcher.',
+    description: 'Portfolio for James Wright — Duke Math + CS, software and machine learning.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0f0f11',

@@ -6,12 +6,12 @@ import './globals.css';
 
 const SITE_URL = 'https://jameswright.dev';
 const DESCRIPTION =
-  'James Wright — Duke Math + CS, software engineer & ML researcher. Shipped systems, bioRxiv research, and large-scale data pipelines.';
+  'James Wright — Duke Math + CS, software and machine learning. An adaptive honeypot for STINGAR, the Apex chess engine, and a co-developed open-source package behind a bioRxiv preprint.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'James Wright — Software & ML Engineer',
+    default: 'James Wright — Duke Math + CS · Software & ML',
     template: '%s — James Wright',
   },
   description: DESCRIPTION,
@@ -22,24 +22,22 @@ export const metadata: Metadata = {
     'James Wright',
     'Duke University',
     'software engineer',
-    'machine learning engineer',
+    'machine learning',
     'quantitative',
-    'research engineer',
     'portfolio',
-    'internship',
   ],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: SITE_URL,
     siteName: 'James Wright',
-    title: 'James Wright — Software & ML Engineer',
+    title: 'James Wright — Duke Math + CS · Software & ML',
     description: DESCRIPTION,
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'James Wright — Software & ML Engineer',
+    title: 'James Wright — Duke Math + CS · Software & ML',
     description: DESCRIPTION,
   },
   robots: {
@@ -66,21 +64,21 @@ const personJsonLd = {
   '@type': 'Person',
   name: PROFILE.name,
   url: SITE_URL,
-  jobTitle: 'Software Engineer / Machine Learning Research Engineer',
+  jobTitle: 'Software Engineer Intern',
+  worksFor: { '@type': 'Organization', name: 'Forewarned' },
   description: POSITIONING,
   email: `mailto:${PROFILE.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Durham', addressRegion: 'NC', addressCountry: 'US' },
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'Duke University' },
-    { '@type': 'EducationalOrganization', name: 'Thomas Jefferson High School for Science and Technology' },
-  ],
+  // A current student, so Duke is an affiliation; no dates either way.
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Duke University' },
+  alumniOf: { '@type': 'EducationalOrganization', name: 'Thomas Jefferson High School for Science and Technology' },
   sameAs: [PROFILE.githubUrl, PROFILE.linkedinUrl],
   knowsAbout: [
     'Machine Learning',
     'Software Engineering',
     'Mathematics',
     'Neural Differential Equations',
-    'Spatial Proteomics',
+    'Spatial Omics',
     'Computer Vision',
     'Quantitative Finance',
   ],

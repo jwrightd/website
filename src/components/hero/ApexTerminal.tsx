@@ -55,7 +55,8 @@ const CHIP = { background: 'rgba(13,19,34,0.94)', borderColor: 'rgba(134,180,255
 
 const DEPTH = 12;
 const MAX_DEPTH = 14;
-const FEATURED = PROJECTS.filter((project) => project.featured);
+/** The first few of the home page's index; `projects` links to the rest. */
+const FEATURED = PROJECTS.filter((project) => project.featured).slice(0, 6);
 const BUTTONS = ['projects', 'experience', 'apex', 'whoami', 'resume', 'contact', 'help'];
 const NAMES = ['apex', 'cat', 'cd', 'clear', 'contact', 'exit', 'experience', 'help', 'ls', 'projects', 'resume', 'skills', 'whoami'];
 
@@ -238,7 +239,8 @@ const whoLines = (cols: number): Line[] => [
       ]
     : [[{ text: PROFILE.name, tone: 'bright' }] satisfies Line, [{ text: RECRUITER_PATH, tone: 'text' }] satisfies Line]),
   [{ text: HERO_PROOF, tone: 'text' }],
-  [{ text: PROFILE.availability, tone: 'dim' }],
+  // The line above already names Palantir; this one adds what it does not.
+  [{ text: `${PROFILE.location} · U.S. citizen`, tone: 'dim' }],
 ];
 
 function projectLines(cols: number): Line[] {
@@ -360,7 +362,7 @@ function resumeLines(opened: boolean): Line[] {
       { text: `${PROFILE.resumeLabel} ↗`, href: PROFILE.resumeHref },
       { text: opened ? '  opened in a new tab' : '  click to open', tone: 'dim' },
     ],
-    [{ text: `${school.institution} · ${school.program} · ${school.period}`, tone: 'text' }],
+    [{ text: `${school.institution} · ${school.program}`, tone: 'text' }],
   ];
 }
 

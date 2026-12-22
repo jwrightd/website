@@ -143,7 +143,8 @@ export function Background() {
                 {entry.program}
               </p>
               <p className="mt-1 font-mono text-[12px]" style={{ color: INK.dim }}>
-                {entry.period} · {entry.location}
+                {entry.period ? `${entry.period} · ` : ''}
+                {entry.location}
               </p>
               {entry.coursework?.length ? (
                 <p className="mt-2.5 text-[13.5px] leading-[1.65]" style={{ color: INK.dim }}>

@@ -6,13 +6,14 @@ export interface ProjectLink {
 
 export type ProjectBadge =
   | 'Winner'
-  | 'Published'
+  | 'Preprint'
   | 'Research'
+  | 'Systems'
+  | 'ML'
+  | 'Quant'
   | 'Data Pipeline'
   | 'Computer Vision'
-  | 'Chess Engine'
-  | 'Sustainability'
-  | 'Systems';
+  | 'Chess Engine';
 
 export interface ProjectMedia {
   src: string;
@@ -25,12 +26,19 @@ export interface ProjectMedia {
 export interface Project {
   id: string;
   name: string;
+  /** A name short enough for the display type of the home page's index. */
+  shortName?: string;
+  /** When it was built, as the resume dates it. */
+  period: string;
   category: string;
   status: string;
+  /** The one figure a skimming reader should take away, and what it is. */
+  headline: { figure: string; caption: string };
   outcome: string;
   proof: string;
-  proofTone: 'winner' | 'published' | 'research' | 'systems' | 'vision' | 'engine' | 'sustainability';
+  proofTone: 'winner' | 'published' | 'research' | 'systems' | 'vision' | 'engine' | 'quant';
   badges?: ProjectBadge[];
+  /** Listed in the home page's index; the rest are on /projects. */
   featured?: boolean;
   summary: string;
   overview: string;
@@ -50,11 +58,12 @@ export interface Experience {
   role: string;
   organization: string;
   location?: string;
-  status: 'Active' | 'Completed' | 'On Hold';
+  /** Incoming: accepted, with a start date still ahead. */
+  status: 'Active' | 'Completed' | 'Incoming';
   focus: string;
   period: string;
-  /** Weekly time commitment when helpful for concurrent roles. */
-  scope?: string;
+  /** What the role's bar is labelled with on the time chart: the main thing built there. */
+  tag?: string;
   highlights?: string[];
 }
 
@@ -68,7 +77,8 @@ export interface EducationEntry {
   institution: string;
   location: string;
   program: string;
-  period: string;
+  /** Left out for schools: the site states no graduation date. */
+  period?: string;
   coursework?: string[];
 }
 

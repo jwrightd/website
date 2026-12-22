@@ -4,7 +4,7 @@ import StoryWorld from '@/components/StoryWorld';
 export const metadata: Metadata = {
   title: 'Your Move',
   description:
-    'A scroll-played chess film: the career of James Wright — Duke Math + CS, USCF Candidate Master, software & ML engineer — told as one continuous game.',
+    'A scroll-played chess film: the work of James Wright — Duke Math + CS, USCF Candidate Master, software and ML — told as one continuous game.',
 };
 
 export default function StoryPage() {

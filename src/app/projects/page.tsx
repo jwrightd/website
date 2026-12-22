@@ -6,11 +6,11 @@ import { ProjectsIndexList } from '@/components/ProjectsIndexList';
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Selected software engineering, ML, and research projects by James Wright — case studies with metrics, architecture, and code links.',
+    'Software engineering, machine learning, quantitative and research projects by James Wright, each with a write-up of what was built and what was measured.',
   openGraph: {
     title: 'Projects — James Wright',
     description:
-      'Shipped products, research pipelines, and hackathon builds with full case studies.',
+      'Systems, research, trading and hackathon projects, each with a write-up.',
   },
 };
 
@@ -45,10 +45,10 @@ export default function ProjectsIndexPage() {
           all projects
         </p>
         <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.02em]" style={{ color: 'rgba(255,255,255,0.92)' }}>
-          Selected work
+          All {PROJECTS.length} projects
         </h1>
         <p className="mt-3 max-w-[640px] text-[15px] leading-[1.65]" style={{ color: 'rgba(255,255,255,0.54)' }}>
-          Full case studies for shipped products, research pipelines, and hackathon builds.
+          A write-up for each: what it is, what was built, and what was measured, including the results that did not go to plan.
         </p>
 
         <ProjectsIndexList projects={PROJECTS} />

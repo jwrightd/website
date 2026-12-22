@@ -48,7 +48,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
         </div>
 
         <p className="mt-4 font-mono text-[11px]" style={{ color: 'rgba(255,255,255,0.36)' }}>
-          {project.category} · {project.status}
+          {project.category} · {project.status} · {project.period}
         </p>
         <h1 className="mt-2 text-[36px] font-semibold leading-[1.05] tracking-[-0.02em]" style={{ color: 'rgba(255,255,255,0.95)' }}>
           {project.name}
@@ -57,9 +57,27 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           {project.outcome}
         </p>
 
-        <div className="mt-6 overflow-hidden rounded-xl border" style={{ borderColor: tone.border }}>
-          <ProjectMediaSurface project={project} sizes="(max-width: 900px) 100vw, 860px" priority />
-        </div>
+        {project.media && project.media.length > 0 ? (
+          <div className="mt-6 overflow-hidden rounded-xl border" style={{ borderColor: tone.border }}>
+            <ProjectMediaSurface project={project} sizes="(max-width: 900px) 100vw, 860px" priority />
+          </div>
+        ) : (
+          // No picture for this project: lead with its measured result instead of an empty frame.
+          <div
+            className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2 rounded-xl border px-6 py-6"
+            style={{ borderColor: tone.border, background: tone.bg }}
+          >
+            <p
+              className="text-[52px] font-semibold leading-none tracking-[-0.03em]"
+              style={{ color: tone.fg, fontVariantNumeric: 'tabular-nums' }}
+            >
+              {project.headline.figure}
+            </p>
+            <p className="max-w-[420px] pb-1 text-[14px] leading-[1.5]" style={{ color: 'rgba(255,255,255,0.66)' }}>
+              {project.headline.caption}
+            </p>
+          </div>
+        )}
 
         <div className="mt-8 flex flex-col gap-6">
           <section>

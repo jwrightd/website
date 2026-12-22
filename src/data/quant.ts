@@ -8,49 +8,59 @@ export interface QuantSignal {
   externalLabel?: string;
 }
 
+/** What a quant reader would look for. Every figure is from the resume. */
 export const QUANT_SIGNALS: QuantSignal[] = [
   {
-    id: 'ncde',
-    title: 'Neural CDE disease forecasting',
-    detail: 'Irregular longitudinal ADNI data with trajectory-only Val MAE ~13–16 and tabular MMSE ablations down to ~7.',
-    projectId: 'adni-ncde',
+    id: 'kalshi-pricing',
+    title: 'Real-money trading on Kalshi',
+    detail:
+      'Executed 315 multi-leg trades and settled 282, with one teammate. Gaussian and Student-t copula pricing for up to 8 correlated markets, within 1.8×10⁻⁴ of a 500K-sample Monte Carlo.',
+    projectId: 'kalshi-rfq',
   },
   {
-    id: 'datacrawl',
-    title: 'Prompt-to-dataset financial pipelines',
-    detail: 'HackDuke Best Use of Solana — multi-agent orchestration with schema validation subagents for structured financial data from plain-English requests.',
-    projectId: 'datacrawl',
-    externalHref: 'https://datacrawl.vercel.app',
-    externalLabel: 'Live site',
+    id: 'kalshi-postmortem',
+    title: 'Calibration, and a postmortem that says what went wrong',
+    detail:
+      'Brier score 0.142, against 0.177 for the base rate, on 282 settled trades, with a 5.5-point overconfidence bias. An 8.9% average entry edge did not survive settlement: adverse selection led to a 10% loss and a 31% maximum drawdown.',
+    projectId: 'kalshi-rfq',
   },
   {
-    id: 'mingl',
-    title: 'Probabilistic spatial proteomics',
-    detail: 'GMM-based cell-type classification packaged for scverse workflows; bioRxiv co-author.',
-    projectId: 'mingl',
+    id: 'no-limit',
+    title: 'Poker strategy, with bidding under a 1 ms limit',
+    detail:
+      'For the No Limit bot tournament: Nash push/fold strategies with tournament-equity payoffs for 2 to 8 players and 15 stack sizes, and flop-auction bidding at a 0.46 ms median per turn under a 1 ms limit. Placed 51st of 231 teams, with one teammate.',
+    projectId: 'no-limit-poker',
   },
   {
-    id: 'chess',
-    title: 'Search, pruning, and competitive play',
-    detail: 'Self-built chess engines (~1500 Elo), USCF Candidate Master, and peak top 100 Lichess rapid (2538).',
-    projectId: 'chessengine',
-    externalHref: 'https://lichess.org/@/jamesw112106/perf/rapid',
-    externalLabel: 'Lichess profile',
+    id: 'pmarb',
+    title: 'Cross-venue arbitrage engine in C++20',
+    detail:
+      'A paper-trading engine that streams Polymarket and Kalshi order books through lock-free single-producer queues into one engine thread, and prices cross-venue trades net of fees and slippage.',
+    projectId: 'pmarb',
   },
   {
-    id: 'diig',
-    title: 'DIIG health-data & NLP pipelines',
-    detail: 'AI-assisted ICD-10 mapping on Gradient Health’s 15M+ row dataset and dual-model Discord NLP for case discovery.',
+    id: 'nba',
+    title: 'Forecasts measured against a baseline',
+    detail:
+      'A halftime win-probability model that beat score plus Elo on 1,230 games (log loss 0.4572 against 0.4700); the gain came from the closing spread.',
+    projectId: 'nba-halftime',
+  },
+  {
+    id: 'apex',
+    title: 'Search and evaluation',
+    detail:
+      'Apex, a chess engine written from scratch: 37.4M nodes/s on 14 threads, and about 160 Elo from search changes, each kept only after a 500 to 600 game match.',
+    projectId: 'apex',
   },
 ];
 
 export const QUANT_COURSEWORK = [
-  'Combinatorics (MATH 371)',
-  'High Dimensional Data Analysis (MATH 465)',
-  'Probability (MATH 230)',
-  'Linear Algebra (MATH 221)',
-  'Advanced Multivariable Calculus (MATH 222)',
+  'Probability (Math 230)',
+  'Combinatorics (Math 371)',
+  'High-Dimensional Data Analysis (Math 465)',
+  'Linear Algebra (Math 221)',
+  'Advanced Multivariable Calculus (Math 222)',
 ] as const;
 
 export const QUANT_SUMMARY =
-  'Research-grade modeling on irregular longitudinal data, DIIG investing-group pipelines on 15M+ row health data, and competitive search-and-pruning depth — maps to quant-adjacent SWE and ML engineering roles.';
+  'Pricing and risk with real money on Kalshi, tournament poker strategy with bidding under a 1 ms limit, and forecasts scored against baselines, with a postmortem on a 10% loss.';

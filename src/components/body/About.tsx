@@ -10,7 +10,7 @@ import { PROFILE } from '@/data/profile';
 import { Command } from './Command';
 import { ACCENT, INK } from './ink';
 
-const STATEMENT = 'I build software at the edge of machine learning, data, and systems.';
+const STATEMENT = 'I build systems and models, then measure whether they actually work.';
 const LICHESS_RAPID_URL = 'https://lichess.org/@/jamesw112106/perf/rapid';
 
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
@@ -46,7 +46,7 @@ const link = 'underline decoration-[rgba(199,217,255,0.4)] underline-offset-[3px
 
 /**
  * Where the terminal lets go of the page: its voice for one more line, then the
- * statement, the three results worth knowing first, and what James is looking for.
+ * statement, the three results worth knowing first, and what comes next.
  */
 export default function About() {
   return (
@@ -60,28 +60,25 @@ export default function About() {
       <ul className="mt-10 grid gap-x-8 gap-y-6 border-t pt-6 sm:grid-cols-3" style={{ borderColor: INK.line }}>
         <li>
           <p className="text-[19px] font-semibold tracking-[-0.01em]" style={{ color: INK.bright }}>
-            Two hackathon wins
+            23,400+ connections/s
           </p>
           <p className="mt-1.5 text-[13.5px] leading-[1.55]" style={{ color: INK.dim }}>
-            <Link href="/projects/saynario" className={link} style={{ color: '#c7d9ff' }}>
-              Saynario
+            Burst throughput through a Rust acceptor for the{' '}
+            <Link href="/projects/stingar-honeypot" className={link} style={{ color: '#c7d9ff' }}>
+              STINGAR honeypot
             </Link>{' '}
-            at HackPrinceton 2026 ·{' '}
-            <Link href="/projects/datacrawl" className={link} style={{ color: '#c7d9ff' }}>
-              DataCrawl
-            </Link>{' '}
-            at HackDuke 2026
+            at Forewarned, up from 3,600, with failures cut from 40% to 0
           </p>
         </li>
         <li>
           <p className="text-[19px] font-semibold tracking-[-0.01em]" style={{ color: INK.bright }}>
-            bioRxiv co-author
+            Second author, bioRxiv
           </p>
           <p className="mt-1.5 text-[13.5px] leading-[1.55]" style={{ color: INK.dim }}>
             <Link href="/projects/mingl" className={link} style={{ color: '#c7d9ff' }}>
               MINGL
             </Link>
-            , a scverse package for spatial proteomics · Hickey Lab
+            , an open-source package for spatial-omics analysis · Hickey Lab
           </p>
         </li>
         <li>
@@ -90,16 +87,20 @@ export default function About() {
           </p>
           <p className="mt-1.5 text-[13.5px] leading-[1.55]" style={{ color: INK.dim }}>
             <a href={LICHESS_RAPID_URL} target="_blank" rel="noopener noreferrer" className={link} style={{ color: '#c7d9ff' }}>
-              Peak top 100 Lichess rapid (2538)
+              Peaked in the top 100 in the world in Lichess rapid (2538)
             </a>{' '}
-            · wrote the engine in the intro
+            · wrote{' '}
+            <Link href="/projects/apex" className={link} style={{ color: '#c7d9ff' }}>
+              Apex
+            </Link>
+            , the engine in the intro
           </p>
         </li>
       </ul>
 
       <p className="mt-8 flex items-baseline gap-3 text-[14.5px] leading-[1.5]" style={{ color: INK.body }}>
         <span className="relative top-[-1px] h-2 w-2 shrink-0 rounded-full" style={{ background: ACCENT }} aria-hidden="true" />
-        {PROFILE.availability}
+        {PROFILE.nextRole}
       </p>
     </section>
   );

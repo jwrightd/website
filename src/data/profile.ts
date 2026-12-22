@@ -6,10 +6,12 @@ export const PROFILE = {
   profilePhotoSrc: '/profile-photo.jpg',
   profilePhotoAlt: 'Portrait of James Wright',
   location: 'Durham, NC',
-  availability: 'Seeking Summer 2027 SWE / quant internships · US citizen, authorized to work in the US',
-  currentFocus: 'Duke Code+ software engineering · Alzheimer’s forecasting · spatial proteomics',
-  recruiterHeadline: 'Software Engineer, Duke Code+ · STINGAR',
-  lastUpdated: 'June 2026',
+  /** What is next, as a fact. The site states no graduation date and nothing about what James is looking for. */
+  nextRole: 'Incoming Forward Deployed Infrastructure Engineer Intern at Palantir, Summer 2027 · U.S. citizen',
+  contactLine: 'Email is the best route for software engineering, research and project conversations.',
+  currentFocus: 'An adaptive honeypot for STINGAR at Forewarned · MINGL at the Hickey Lab · data science at Duke Applied Machine Learning',
+  recruiterHeadline: 'Software Engineer Intern, Forewarned · incoming at Palantir',
+  lastUpdated: 'December 2026',
   email: 'james.wright@duke.edu',
   githubUrl: 'https://github.com/jwrightd',
   githubDisplay: 'github.com/jwrightd',
@@ -19,11 +21,11 @@ export const PROFILE = {
   resumeLabel: 'resume.pdf',
   resumeAvailable: true,
   aboutSummary:
-    'Product builder (Saynario, DataCrawl, STINGAR tooling) and ML researcher (MINGL bioRxiv, ADNI Neural CDEs) — Mathematics and Computer Science at Duke.',
+    'Systems and machine learning: an adaptive honeypot for STINGAR at Forewarned, the MINGL package at the Hickey Lab, and Apex, a chess engine written from scratch. Mathematics and Computer Science at Duke.',
   aboutBullets: [
-    'Shipped voice products, multi-agent data pipelines, and production-adjacent cyberdefense tooling.',
-    'Research spans spatial proteomics, longitudinal disease forecasting, and NLP classification.',
-    'Concurrent roles at Code+, DIIG, Duke AML, and Hickey Lab during the academic year.',
+    'Software Engineer Intern at Forewarned since May 2026; incoming Forward Deployed Infrastructure Engineer Intern at Palantir for Summer 2027.',
+    'Second author on the MINGL bioRxiv preprint; Data Science Director at Duke Applied Machine Learning; Project Manager at Duke Impact Investing Group.',
+    'USCF Candidate Master (peak 2167) and author of Apex, the chess engine at the top of this site.',
   ],
 } as const;
 
@@ -36,7 +38,7 @@ export const CONTACT_METHODS: ContactMethod[] = [
     iconName: 'Mail',
     dot: '#4f8ef7',
     subject: 'Direct message',
-    body: 'Best route for software engineering, internship, research, and project conversations.',
+    body: 'Best route for software engineering, research, and project conversations.',
     actionLabel: 'Compose email',
     copyValue: PROFILE.email,
   },

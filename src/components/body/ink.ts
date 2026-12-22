@@ -16,43 +16,17 @@ export const INK = {
   line: 'rgba(255,255,255,0.09)',
 } as const;
 
-/** The one figure a skimming reader should take from each project. All from src/data. */
-export interface Headline {
-  figure: string;
-  caption: string;
+/** The one figure a skimming reader should take from each project, as the project's data gives it. */
+export function headline(project: Project) {
+  return project.headline;
 }
 
-const HEADLINES: Record<string, Headline> = {
-  saynario: { figure: 'Winner', caption: 'HackPrinceton 2026 · Best Use of ElevenLabs' },
-  mingl: { figure: 'bioRxiv', caption: 'Named co-author · scverse package' },
-  datacrawl: { figure: 'Winner', caption: 'HackDuke 2026 · Best Use of Solana' },
-  'adni-ncde': { figure: 'MAE ~7', caption: 'Validation error · next-visit ADAS-13' },
-  chessvision: { figure: '90%+', caption: 'Move detection, live, any board angle' },
-  chessengine: { figure: '~1500', caption: 'Elo on Lichess · C++ and Python' },
-  'fake-news-detection': { figure: '99.5%', caption: 'Test accuracy · WELFake benchmark' },
-  co2ldown: { figure: 'Shipped', caption: 'Chrome extension · per-action carbon' },
-};
-
-export function headline(project: Project): Headline {
-  return HEADLINES[project.id] ?? { figure: project.status, caption: project.proof };
-}
-
-const LEAD_IDS = ['saynario', 'mingl', 'datacrawl', 'adni-ncde'];
-
-/** The four flagships first, then everything else in the order the data lists it. */
-export const INDEX_PROJECTS: Project[] = [
-  ...LEAD_IDS.flatMap((id) => PROJECTS.filter((project) => project.id === id)),
-  ...PROJECTS.filter((project) => !LEAD_IDS.includes(project.id)),
-];
-
-const SHORT_NAMES: Record<string, string> = {
-  'adni-ncde': 'ADNI Neural CDE',
-  chessengine: 'Chess Engines',
-};
+/** The home page lists the projects marked for it, in the order the data lists them. */
+export const INDEX_PROJECTS: Project[] = PROJECTS.filter((project) => project.featured);
 
 /** A name short enough for display type. */
 export function shortName(project: Project) {
-  return SHORT_NAMES[project.id] ?? project.name;
+  return project.shortName ?? project.name;
 }
 
 export function cover(project: Project) {
@@ -66,11 +40,11 @@ export const TONE: Record<Project['proofTone'], string> = {
   systems: '#86b4ff',
   vision: '#c4a1ff',
   engine: '#f59e7a',
-  sustainability: '#7dd3a8',
+  quant: '#7dd3a8',
 };
 
 /** The project each role produced, where one has a write-up (experience pid → project id). */
-export const ROLE_PROJECT: Record<string, string> = { '003': 'adni-ncde', '004': 'mingl' };
+export const ROLE_PROJECT: Record<string, string> = { '001': 'stingar-honeypot', '002': 'mingl', '003': 'adni-ncde' };
 
 /** The page's sections, in order: one row of the rail's scoresheet each. */
 export const RAIL_SECTIONS = [

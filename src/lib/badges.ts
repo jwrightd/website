@@ -26,6 +26,7 @@ export function getProjectProofTone(tone: string): BadgeTone {
   if (tone === 'research') return GREEN;
   if (tone === 'vision') return BLUE;
   if (tone === 'engine') return { fg: '#c4b5fd', bg: 'rgba(167,139,250,0.13)', border: 'rgba(167,139,250,0.28)' };
-  if (tone === 'sustainability') return { fg: '#86efac', bg: 'rgba(34,197,94,0.11)', border: 'rgba(34,197,94,0.24)' };
+  if (tone === 'quant') return { fg: '#86efac', bg: 'rgba(34,197,94,0.11)', border: 'rgba(34,197,94,0.24)' };
+  if (tone === 'systems') return BLUE;
   return SLATE;
 }

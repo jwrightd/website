@@ -1,132 +1,66 @@
 import { PROFILE } from '@/data/profile';
 
-export type StatAudience = 'swe' | 'quant' | 'both';
-
 export interface Stat {
   id: string;
-  /** Numeric target for count-up animation. Null renders `display` as static text. */
-  value: number | null;
-  /** Full rendered string once animation settles (also the no-JS / reduced-motion value). */
+  /** The figure, exactly as the resume writes it. */
   display: string;
-  prefix?: string;
-  suffix?: string;
-  decimals?: number;
   label: string;
-  /** Shorter label for narrow mobile stat cards. */
-  shortLabel?: string;
-  audience: StatAudience;
   featured?: boolean;
 }
 
 /** One-line positioning shown directly under the name. */
-export const POSITIONING =
-  'Duke Mathematics + Computer Science · Software engineer & ML researcher';
+export const POSITIONING = 'Duke Mathematics + Computer Science · Software engineering and machine learning';
 
-/** One-line shipped proof shown directly under the name. */
-export const HERO_PROOF =
-  'Saynario (HackPrinceton) · MINGL bioRxiv co-author · Code+ SWE on STINGAR';
+/** One-line proof shown directly under the name. */
+export const HERO_PROOF = 'Incoming Palantir intern · SWE intern at Forewarned · bioRxiv second author';
 
-/** Short tagline used for meta descriptions and the positioning section. */
+/** Short tagline for the line under the opening statement. */
 export const TAGLINE =
-  'Voice products, bioRxiv spatial proteomics, and 15M-row health data pipelines.';
+  'A honeypot that takes about 3,500 hits a day, a chess engine written from scratch, and a co-developed open-source package behind a bioRxiv preprint.';
 
-/** "By the numbers" — high-signal proof points, scannable in seconds. */
+/** "By the numbers": proof points a reader can take in at a glance. Every figure is from the resume. */
 export const STATS: Stat[] = [
   {
+    id: 'acceptor',
+    display: '23,400+',
+    label: 'Burst connections/s through a Rust acceptor, up from 3,600, with failures cut from 40% to 0 · STINGAR honeypot',
+    featured: true,
+  },
+  {
+    id: 'no-llm',
+    display: '87.4%',
+    label: 'Of a replayed attack workload served with no LLM call · STINGAR honeypot',
+    featured: true,
+  },
+  {
+    id: 'apex-nps',
+    display: '37.4M',
+    label: 'Nodes/s on 14 threads, scaled from 5.5M · Apex chess engine',
+    featured: true,
+  },
+  {
+    id: 'mingl-accuracy',
+    display: '62 → 82%',
+    label: 'Held-out neighborhood-recovery accuracy on 646K cells · MINGL',
+    featured: true,
+  },
+  {
     id: 'hackathons',
-    value: 2,
-    suffix: '×',
-    display: '2×',
-    label: 'Hackathon wins · ElevenLabs (HackPrinceton), Solana (HackDuke)',
-    shortLabel: 'Hackathon wins',
-    audience: 'both',
-    featured: true,
-  },
-  {
-    id: 'icd10',
-    value: 1000,
-    suffix: '+',
-    display: '1,000+',
-    label: 'ICD-10 codes mapped · Gradient Health dataset (15M+ rows)',
-    shortLabel: 'ICD-10 · 15M+ rows',
-    audience: 'swe',
-    featured: true,
-  },
-  {
-    id: 'biorxiv',
-    value: null,
-    display: 'bioRxiv',
-    label: 'Named co-author preprint · MINGL',
-    shortLabel: 'MINGL preprint',
-    audience: 'quant',
+    display: '2',
+    label: 'Hackathon prizes · Best Use of ElevenLabs at HackPrinceton 2026 (Saynario), Best Use of Solana at HackDuke 2026 (DataCrawl, a team app)',
     featured: true,
   },
   {
     id: 'gpa',
-    value: 4.0,
-    decimals: 1,
     display: '4.0',
-    label: 'GPA · Mathematics + CS, Duke',
-    shortLabel: 'GPA · Math + CS',
-    audience: 'quant',
+    label: 'GPA · Mathematics and Computer Science, Duke',
     featured: true,
   },
-  {
-    id: 'fake-news',
-    value: 99.5,
-    suffix: '%',
-    decimals: 1,
-    display: '99.5%',
-    label: 'BERT vs. classical embeddings · WELFake (known-separable benchmark)',
-    shortLabel: 'BERT · WELFake',
-    audience: 'quant',
-  },
-  {
-    id: 'discord-nlp',
-    value: 4000,
-    suffix: '+',
-    display: '4,000+',
-    label: 'Discord messages modeled · HayhaBots growth analysis',
-    shortLabel: 'Discord NLP',
-    audience: 'swe',
-  },
-  {
-    id: 'cv',
-    value: 90,
-    suffix: '%+',
-    display: '90%+',
-    label: 'Real-time chess move-detection accuracy',
-    shortLabel: 'ChessVision CV',
-    audience: 'swe',
-  },
-  {
-    id: 'elo',
-    value: 1500,
-    prefix: '~',
-    display: '~1500',
-    label: 'Elo · self-built chess engine (Python & C++)',
-    shortLabel: 'Chess engine Elo',
-    audience: 'both',
-    featured: true,
-  },
-  {
-    id: 'lichess',
-    value: 100,
-    prefix: 'Top ',
-    display: 'Top 100',
-    label: 'Peak Lichess rapid rank worldwide (2538) · USCF Candidate Master',
-    shortLabel: 'Peak Lichess · USCF CM',
-    audience: 'quant',
-    featured: true,
-  },
-  {
-    id: 'chesscom-blitz',
-    value: null,
-    display: 'Top 0.04%',
-    label: 'Chess.com blitz · global percentile',
-    shortLabel: 'Chess.com top 0.04%',
-    audience: 'quant',
-  },
+  // Only figures the columns below do not already state: the trades, the tournament placing and the chess rankings live there.
+  { id: 'honeypot-hits', display: '3,500', label: 'Hits a day, with about 1,000 deployments · STINGAR honeypot' },
+  { id: 'chessvision-map', display: '97.8%', label: 'mAP across 14 classes, YOLOv11 piece detector · ChessVision, co-built' },
+  { id: 'leetcode', display: '460+', label: 'LeetCode problems solved' },
+  { id: 'zetamac', display: '134', label: 'Zetamac arithmetic high score' },
 ];
 
 export const FEATURED_STATS = STATS.filter((stat) => stat.featured);
@@ -151,4 +85,5 @@ export const HERO_CTAS: HeroCta[] = [
   { id: 'contact', label: 'Contact', anchor: '#contact', tone: 'secondary' },
 ];
 
-export const RECRUITER_PATH = 'Duke Math + CS \u201928 \u00b7 Software & ML';
+/** No class year: the site states no graduation date. */
+export const RECRUITER_PATH = 'Duke Math + CS \u00b7 Software & ML';

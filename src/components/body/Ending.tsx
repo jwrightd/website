@@ -10,9 +10,6 @@ import { INK } from './ink';
 import MiniBoard from './MiniBoard';
 import type { ContinuedGame } from './useContinuedGame';
 
-/** "Summer 2027", read out of the availability line, for the subject of the last command. */
-const SEASON = /(Spring|Summer|Fall|Winter) \d{4}/.exec(PROFILE.availability)?.[0] ?? 'hello';
-
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
   return (
@@ -62,12 +59,15 @@ export default function Ending({ game, year }: { game: ContinuedGame; year: numb
   return (
     <footer className="mx-auto grid max-w-[1320px] items-end gap-x-12 gap-y-10 px-6 pb-9 pt-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:px-8 lg:pt-20">
       <div className="min-w-0">
-        <Command>{`mail -s "${SEASON}" james`}</Command>
+        <Command>{'mail -s "hello" james'}</Command>
         <h2 className="mt-3 text-[clamp(64px,11.5vw,184px)] font-semibold leading-[0.88] tracking-[-0.055em]" style={{ color: INK.bright }}>
           Your move.
         </h2>
         <p className="mt-6 max-w-[620px] text-[16px] leading-[1.6]" style={{ color: INK.body }}>
-          {PROFILE.availability}.
+          {PROFILE.contactLine}
+        </p>
+        <p className="mt-2 max-w-[620px] text-[14px] leading-[1.6]" style={{ color: INK.dim }}>
+          {PROFILE.nextRole}
         </p>
         <div className="mt-7 flex flex-wrap gap-3 text-[14.5px] font-semibold">
           <a href={`mailto:${PROFILE.email}`} className="rounded-full px-6 py-3" style={{ background: 'var(--os-accent)', color: '#08101f' }}>

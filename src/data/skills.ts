@@ -1,47 +1,40 @@
 import type { Skill } from '@/types';
 
+/** The resume's Technical Skills section, group for group. */
 export const SKILLS: Skill[] = [
   {
     category: 'Languages',
-    items: ['Python', 'TypeScript', 'Java', 'C++', 'C'],
+    items: ['Python', 'C++', 'C', 'Java', 'TypeScript', 'JavaScript', 'SQL', 'Bash', 'HTML', 'CSS', 'some Rust'],
   },
   {
-    category: 'ML & Data',
+    category: 'Machine learning & data',
     items: [
       'PyTorch',
-      'torchcde',
-      'pandas',
-      'NumPy',
-      'Scikit-learn',
-      'Gaussian Mixture Models',
+      'JAX',
+      'Diffrax',
+      'Equinox',
+      'scikit-learn',
+      'XGBoost',
       'Hugging Face',
+      'NumPy',
+      'SciPy',
+      'pandas',
       'OpenCV',
-      'Roboflow',
+      'YOLOv11',
+      'AnnData',
+      'Weights & Biases',
     ],
   },
   {
-    category: 'Systems & Web',
-    items: [
-      'React',
-      'Next.js',
-      'FastAPI',
-      'WebSockets',
-      'LangGraph',
-      'Firebase',
-      'Parquet',
-      'DigitalOcean',
-    ],
+    category: 'Backend & web',
+    items: ['FastAPI', 'Pydantic', 'WebSockets', 'asyncio', 'React', 'Next.js', 'LangGraph', 'Firebase', 'Stripe', 'Auth0'],
   },
   {
-    category: 'AI & Tooling',
-    items: [
-      'Gemini API',
-      'Whisper',
-      'ElevenLabs',
-      'NLTK',
-      'Matplotlib',
-      'Keras',
-      'Crawl4AI',
-    ],
+    category: 'Systems & cloud',
+    items: ['Linux', 'Docker', 'Terraform', 'GCP', 'AWS (S3, EC2)', 'PostgreSQL', 'SQLite', 'eBPF', 'CMake', 'Git', 'pytest'],
+  },
+  {
+    category: 'AI tools',
+    items: ['Claude, Gemini and OpenAI APIs', 'Whisper', 'ElevenLabs', 'Claude Code', 'Codex'],
   },
 ];
