@@ -11,6 +11,7 @@ const cardStyle = {
   background: 'rgba(255,255,255,0.025)',
 } as const;
 
+/** Everything, for the phone menu: on a phone there is no rail, so this is the page's navigation. */
 const NAV_LINKS: ReadonlyArray<{ href: string; label: string; external: boolean }> = [
   { href: PROFILE.resumeHref, label: 'Resume', external: true },
   { href: '/#projects', label: 'Projects', external: false },
@@ -20,6 +21,18 @@ const NAV_LINKS: ReadonlyArray<{ href: string; label: string; external: boolean 
   { href: PROFILE.linkedinUrl, label: 'LinkedIn', external: true },
   { href: '/#contact', label: 'Contact', external: false },
 ];
+
+/**
+ * On a computer the header carries only what has to be in reach from anywhere:
+ * the work, the one other page, and how to get in touch. The sections, GitHub
+ * and LinkedIn are in the rail and the ending of the page itself.
+ */
+const QUIET_LINKS: ReadonlyArray<{ href: string; label: string; page?: boolean }> = [
+  { href: '/#projects', label: 'Projects' },
+  { href: '/story', label: 'Story', page: true },
+  { href: '/#contact', label: 'Contact' },
+];
+const quiet = 'px-2.5 py-1.5 text-[13px] transition-colors hover:text-white';
 
 export default function SimpleSiteHeader() {
   const [open, setOpen] = useState(false);
@@ -54,44 +67,27 @@ export default function SimpleSiteHeader() {
         </a>
 
         <div className="flex items-center gap-2">
-          <nav className="hidden items-center gap-2 lg:flex" aria-label="Quick links">
-            {NAV_LINKS.map((link) =>
-              link.external ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-md border px-3 py-1.5 text-[12.5px]"
-                  style={{ ...cardStyle, color: 'rgba(255,255,255,0.74)' }}
-                >
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Quick links" style={{ color: 'rgba(255,255,255,0.66)' }}>
+            {QUIET_LINKS.map((link) =>
+              link.page ? (
+                <Link key={link.href} href={link.href} className={quiet}>
                   {link.label}
-                </a>
+                </Link>
               ) : (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-md border px-3 py-1.5 text-[12.5px]"
-                  style={{ ...cardStyle, color: 'rgba(255,255,255,0.74)' }}
-                >
+                <a key={link.href} href={link.href} className={quiet}>
                   {link.label}
                 </a>
-              )
+              ),
             )}
-            <Link
-              href="/projects"
-              className="rounded-md border px-3 py-1.5 text-[12.5px]"
-              style={{ ...cardStyle, color: 'rgba(255,255,255,0.74)' }}
+            <a
+              href={PROFILE.resumeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 rounded-md border px-3 py-1.5 text-[12.5px] font-medium transition-colors hover:bg-[rgba(255,255,255,0.07)]"
+              style={{ borderColor: 'rgba(255,255,255,0.14)', color: 'rgba(255,255,255,0.88)' }}
             >
-              All projects
-            </Link>
-            <Link
-              href="/story"
-              className="rounded-md border px-3 py-1.5 text-[12.5px]"
-              style={{ ...cardStyle, color: 'rgba(255,255,255,0.74)' }}
-            >
-              Story
-            </Link>
+              Resume
+            </a>
           </nav>
 
           {/* The interactive side of the site: the terminal the intro ends in. */}
