@@ -3,6 +3,8 @@ import type { Project } from '@/types';
 /**
  * Every project, in the order the site shows them. The facts come from James's resumes:
  * each write-up was drafted from them and then checked against them claim by claim.
+ * The k-means/PCA write-up also draws on that project's own report and notebook, in its
+ * public repo, which James asked for on December 21, 2026.
  * Private repositories are not linked.
  */
 export const PROJECTS: Project[] = [
@@ -366,29 +368,35 @@ export const PROJECTS: Project[] = [
     shortName: 'K-Means and PCA',
     period: 'December 2026',
     category: 'Clustering study',
-    status: 'Course project',
-    headline: { figure: 'Math 465', caption: 'High-Dimensional Data Analysis at Duke' },
-    outcome: 'Studied when the PCA lower bound comes close to the k-means objective, for High-Dimensional Data Analysis (Math 465).',
-    proof: 'PCA lower bound · k-means',
+    status: 'Math 465 final report',
+    headline: { figure: '0.12%', caption: 'PCA-bound gap for separated clusters in 1000 dimensions; 51% in 2' },
+    outcome: 'The gap between k-means and its PCA lower bound shrank from 51% in 2 dimensions to 0.12% in 1000 for well-separated simulated clusters, and was about as small with no clusters.',
+    proof: 'PCA bound gap: 51% to 0.12%',
     proofTone: 'research',
     badges: ['Research', 'ML'],
-    summary: 'A course study for High-Dimensional Data Analysis (Math 465) of when the PCA lower bound comes close to the k-means objective.',
+    summary: 'A simulation study of how close the PCA lower bound comes to the k-means objective, and of what the size of that gap does and does not say about the clusters.',
     overview:
-      'A course study of when the PCA lower bound comes close to the k-means objective, done for High-Dimensional Data Analysis (Math 465). K-means and PCA are two standard methods for unlabeled data, and the study asks when a bound from one comes close to the objective of the other. It used Python, NumPy and scikit-learn.',
+      'The final report for High-Dimensional Data Analysis (Math 465) at Duke asks when k-means is close to PCA. Ding and He (2004) proved that the k-means objective cannot fall below a bound computed from PCA: the total variance minus the top K−1 eigenvalues. On newsgroup text, the best k-means score they found was within 0.5% to 1.4% of that bound. This study tests when the bound is that close, on simulated Gaussian clusters where the true labels are known, and whether a small gap says anything about the clusters.',
     problem:
-      'K-means is not guaranteed to find the best clustering, so a lower bound on its objective limits how far a solution can be from the best one. The question here is when the PCA lower bound comes close to that objective.',
+      'K-means only finds a local optimum, so a score on its own does not say how far it is from the best one. The PCA bound gives a floor under that score, which helps only if the floor is close. The earlier evidence that it is close came from six subsets of a single text dataset with 1000 features, with K = 2 or 5, the best of 20 initializations, and no comparison against data that has no clusters.',
     approach: [
-      'Studied when the PCA lower bound comes close to the k-means objective, for High-Dimensional Data Analysis (Math 465).',
-      'Used Python, NumPy and scikit-learn.',
+      'Simulated Gaussian clusters with identity covariance, with the cluster centers a set distance apart, from 0 (a single blob with no clusters) to 8, in 2 to 1000 dimensions, over 10 seeds for each setting.',
+      'Computed the PCA lower bound from the singular values of the centered data: the total variance minus the top K−1 squared singular values.',
+      'Searched for the best k-means score two ways and kept the lower: k-means++ with 50 restarts, and a start taken from clustering the data projected onto its top K−1 principal components, the PCA-guided start from Ding and He.',
+      'Measured the relative gap between that score and the bound, and separately the adjusted Rand index against the true labels, to see whether a small gap means the clusters were found.',
+      'Repeated the measurement on a single Gaussian with no clusters, at the same sample size, dimension and K as Ding and He’s newsgroup data.',
     ],
     technicalChallenge:
-      'The question is when the PCA lower bound comes close to the k-means objective.',
+      'The best k-means score found is not a proven optimum, so each measured gap is closer to an upper bound than an exact value; taking the lower of two search methods tightens it.',
     result:
-      'A course study for High-Dimensional Data Analysis (Math 465), done in Python with NumPy and scikit-learn.',
-    techStack: ['Python', 'NumPy', 'scikit-learn', 'k-means', 'PCA'],
+      'Dimension mattered far more than separation. With two clusters and 400 points, the average gap ran from 29% to 51% across separations in 2 dimensions, and from 0.12% to 0.15% in 1000. Moving the clusters from 0 to 8 standard deviations apart changed it by roughly a factor of 2 at most, and up to 200 dimensions it leveled off near 1 over the dimension p, which is (K−1)/p for two clusters. A small gap did not mean the clusters were found: in 1000 dimensions it was 0.15% for data with no clusters and 0.12% for clusters recovered exactly. A single Gaussian at Ding and He’s settings gave gaps of 0.38% and 1.16% with restarts alone, about the size of the 0.48% to 1.36% they reported on text, though that comparison is not one-to-one. In 1000 dimensions the PCA-guided start found a lower score than 50 restarts on every seed up to a separation of 5, and on one dataset with no clusters 3000 restarts left a 0.35% gap where it reached 0.18%. All runs used identity-covariance Gaussians and most used two clusters, so wider settings are untested.',
+    techStack: ['Python', 'NumPy', 'scikit-learn', 'pandas', 'Matplotlib', 'k-means', 'PCA'],
     links: [
+      { label: 'Report (PDF)', href: 'https://github.com/jwrightd/math465-kmeans-pca/blob/main/report.pdf', kind: 'paper' },
       { label: 'GitHub', href: 'https://github.com/jwrightd/math465-kmeans-pca', kind: 'github' },
     ],
-    media: [],
+    media: [
+      { src: '/projects/kmeans-gap.png', alt: 'Two line charts. Left: the relative gap between the k-means score and its PCA lower bound against the separation between cluster means, one line per dimension from 2 to 1000 plus a dotted line for 1000 dimensions with restarts only, with the gap on a log scale; the lines for higher dimensions sit lower. Right: agreement with the true labels against separation, rising from 0 to 1 for every dimension.', caption: 'Figure 1 of the report, recolored for this page. Left: the gap to the PCA bound against how far apart the clusters are, one line per dimension. Right: how well the true clusters were recovered. The dotted line is 1000 dimensions with restarts only.', type: 'image', aspect: '2507 / 905' },
+    ],
   },
 ];

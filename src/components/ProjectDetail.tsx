@@ -58,9 +58,15 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
         </p>
 
         {project.media && project.media.length > 0 ? (
-          <div className="mt-6 overflow-hidden rounded-xl border" style={{ borderColor: tone.border }}>
+          <figure className="mt-6 overflow-hidden rounded-xl border" style={{ borderColor: tone.border }}>
             <ProjectMediaSurface project={project} sizes="(max-width: 900px) 100vw, 860px" priority />
-          </div>
+            {/* A chart is shown whole and explained; a screenshot speaks for itself. */}
+            {project.media[0].aspect && project.media[0].caption ? (
+              <figcaption className="border-t px-4 py-3 text-[12.5px] leading-[1.5]" style={{ borderColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.5)' }}>
+                {project.media[0].caption}
+              </figcaption>
+            ) : null}
+          </figure>
         ) : (
           // No picture for this project: lead with its measured result instead of an empty frame.
           <div

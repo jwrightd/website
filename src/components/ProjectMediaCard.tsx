@@ -37,7 +37,10 @@ export function ProjectMediaSurface({
   const showFallback = !media || failed;
 
   return (
-    <div className={`project-media-surface relative aspect-[16/10] overflow-hidden ${className ?? ''}`}>
+    <div
+      className={`project-media-surface relative overflow-hidden ${media?.aspect ? '' : 'aspect-[16/10]'} ${className ?? ''}`}
+      style={media?.aspect ? { aspectRatio: media.aspect } : undefined}
+    >
       {media && !failed ? (
         <>
           {!loaded ? <div className="project-media-skeleton absolute inset-0" /> : null}
@@ -62,7 +65,7 @@ export function ProjectMediaSurface({
               sizes={sizes}
               onLoad={() => setLoaded(true)}
               onError={() => setFailed(true)}
-              className="object-cover opacity-90"
+              className={media.aspect ? 'object-contain' : 'object-cover opacity-90'}
             />
           )}
         </>
@@ -85,7 +88,9 @@ export function ProjectMediaSurface({
           </p>
         </div>
       ) : null}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/35" />
+      {media?.aspect ? null : (
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/35" />
+      )}
     </div>
   );
 }

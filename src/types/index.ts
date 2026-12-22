@@ -21,6 +21,11 @@ export interface ProjectMedia {
   caption?: string;
   type?: 'image' | 'video';
   poster?: string;
+  /**
+   * For a chart or figure: its own shape as a CSS aspect ratio ('2507 / 905'). It is then shown
+   * whole, with its caption, instead of being cropped to the 16:10 frame a screenshot gets.
+   */
+  aspect?: string;
 }
 
 export interface Project {
