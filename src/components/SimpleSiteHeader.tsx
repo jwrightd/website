@@ -16,6 +16,7 @@ const NAV_LINKS: ReadonlyArray<{ href: string; label: string; external: boolean 
   { href: PROFILE.resumeHref, label: 'Resume', external: true },
   { href: '/#projects', label: 'Projects', external: false },
   { href: '/#quant', label: 'Quant / ML', external: false },
+  { href: '/#research', label: 'Research', external: false },
   ...(LEETCODE_SECTION_ENABLED ? [{ href: '/#leetcode', label: 'LeetCode', external: false }] : []),
   { href: PROFILE.githubUrl, label: 'GitHub', external: true },
   { href: PROFILE.linkedinUrl, label: 'LinkedIn', external: true },
@@ -153,7 +154,7 @@ export default function SimpleSiteHeader() {
               className="rounded-md border px-3 py-2.5 text-[13px]"
               style={{ ...cardStyle, color: 'rgba(255,255,255,0.78)' }}
             >
-              All projects
+              Project write-ups
             </Link>
             <Link
               href="/story"

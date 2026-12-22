@@ -66,6 +66,7 @@ const SECTIONS: Array<[name: string, id: string]> = [
   ['projects', 'projects'],
   ['experience', 'experience'],
   ['quant', 'quant'],
+  ['research', 'research'],
   ['skills', 'skills'],
   ['background', 'background'],
   ['contact', 'contact'],
@@ -260,7 +261,7 @@ function projectLines(cols: number): Line[] {
     });
   }
   out.push(
-    below('projects', ...(cols >= 56 ? ([{ text: '  ·  ', tone: 'dim' }, { text: 'all projects', href: '/projects' }] satisfies Seg[]) : [])),
+    below('projects', ...(cols >= 56 ? ([{ text: '  ·  ', tone: 'dim' }, { text: 'write-ups', href: '/projects' }] satisfies Seg[]) : [])),
   );
   return out;
 }

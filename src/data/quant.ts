@@ -32,20 +32,6 @@ export const QUANT_SIGNALS: QuantSignal[] = [
     projectId: 'no-limit-poker',
   },
   {
-    id: 'pmarb',
-    title: 'Cross-venue arbitrage engine in C++20',
-    detail:
-      'A paper-trading engine that streams Polymarket and Kalshi order books through lock-free single-producer queues into one engine thread, and prices cross-venue trades net of fees and slippage.',
-    projectId: 'pmarb',
-  },
-  {
-    id: 'nba',
-    title: 'Forecasts measured against a baseline',
-    detail:
-      'A halftime win-probability model that beat score plus Elo on 1,230 games (log loss 0.4572 against 0.4700); the gain came from the closing spread.',
-    projectId: 'nba-halftime',
-  },
-  {
     id: 'apex',
     title: 'Search and evaluation',
     detail:
@@ -63,4 +49,4 @@ export const QUANT_COURSEWORK = [
 ] as const;
 
 export const QUANT_SUMMARY =
-  'Pricing and risk with real money on Kalshi, tournament poker strategy with bidding under a 1 ms limit, and forecasts scored against baselines, with a postmortem on a 10% loss.';
+  'Pricing and risk with real money on Kalshi, a postmortem on a 10% loss, tournament poker strategy with bidding under a 1 ms limit, and a chess engine’s search.';

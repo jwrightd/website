@@ -13,9 +13,11 @@ const cardStyle = {
 
 interface ProjectsIndexListProps {
   projects: Project[];
+  /** The level of each card's title: h3 when the list sits under a heading of its own. */
+  titleAs?: 'h2' | 'h3';
 }
 
-export function ProjectsIndexList({ projects }: ProjectsIndexListProps) {
+export function ProjectsIndexList({ projects, titleAs: Title = 'h2' }: ProjectsIndexListProps) {
   return (
     <ul className="mt-8 grid gap-4 sm:grid-cols-2">
       {projects.map((project) => {
@@ -39,9 +41,9 @@ export function ProjectsIndexList({ projects }: ProjectsIndexListProps) {
                   {project.category}
                 </span>
               </div>
-              <h2 className="mt-3 text-[17px] font-semibold" style={{ color: 'rgba(255,255,255,0.9)' }}>
+              <Title className="mt-3 text-[17px] font-semibold" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 {project.name}
-              </h2>
+              </Title>
               <p className="mt-2 text-[13px] leading-[1.6]" style={{ color: 'rgba(255,255,255,0.56)' }}>
                 {project.outcome}
               </p>

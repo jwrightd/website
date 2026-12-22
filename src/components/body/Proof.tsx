@@ -5,7 +5,9 @@ import Link from 'next/link';
 import { ACHIEVEMENTS } from '@/data/achievements';
 import { EDUCATION } from '@/data/education';
 import { FEATURED_STATS, MORE_STATS } from '@/data/highlights';
+import { PROJECTS } from '@/data/projects';
 import { QUANT_SIGNALS, QUANT_SUMMARY } from '@/data/quant';
+import { RESEARCH_PROJECT_IDS, RESEARCH_SUMMARY } from '@/data/research';
 import { SKILLS } from '@/data/skills';
 
 import { INK } from './ink';
@@ -13,7 +15,9 @@ import { INK } from './ink';
 const LABEL = 'font-mono text-[11.5px] uppercase tracking-[0.14em]';
 const ACTION = 'inline-flex items-center gap-1 text-[12.5px] font-semibold';
 
-/** The numbers, the results behind them, and the work a quant reader would look for. */
+const RESEARCH = RESEARCH_PROJECT_IDS.flatMap((id) => PROJECTS.filter((project) => project.id === id));
+
+/** The numbers, the results behind them, and the work a quant or a research reader would look for. */
 export function Proof() {
   return (
     <>
@@ -84,41 +88,73 @@ export function Proof() {
           </ul>
         </div>
 
-        <div id="quant" className="scroll-mt-6">
-          <h3 className={LABEL} style={{ color: INK.dim }}>
-            Quant / ML
-          </h3>
-          <p className="mt-5 text-[14px] leading-[1.65]" style={{ color: INK.body }}>
-            {QUANT_SUMMARY}
-          </p>
-          <ul className="mt-5 border-t" style={{ borderColor: INK.line }}>
-            {QUANT_SIGNALS.map((signal) => (
-              <li key={signal.id} className="border-b py-4" style={{ borderColor: INK.line }}>
-                <p className="text-[14.5px] font-semibold" style={{ color: INK.bright }}>
-                  {signal.title}
-                </p>
-                <p className="mt-1 text-[13.5px] leading-[1.6]" style={{ color: INK.dim }}>
-                  {signal.detail}
-                </p>
-                {signal.projectId || signal.externalHref ? (
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                    {signal.projectId ? (
-                      <Link href={`/projects/${signal.projectId}`} className={ACTION} style={{ color: '#c7d9ff' }}>
-                        View project
-                        <ArrowUpRight size={12} aria-hidden="true" />
-                      </Link>
-                    ) : null}
-                    {signal.externalHref ? (
-                      <a href={signal.externalHref} target="_blank" rel="noopener noreferrer" className={ACTION} style={{ color: '#c7d9ff' }}>
-                        {signal.externalLabel ?? 'View proof'}
-                        <ArrowUpRight size={12} aria-hidden="true" />
-                      </a>
-                    ) : null}
+        <div className="flex flex-col gap-12">
+          <div id="quant" className="scroll-mt-6">
+            <h3 className={LABEL} style={{ color: INK.dim }}>
+              Quant / ML
+            </h3>
+            <p className="mt-5 text-[14px] leading-[1.65]" style={{ color: INK.body }}>
+              {QUANT_SUMMARY}
+            </p>
+            <ul className="mt-5 border-t" style={{ borderColor: INK.line }}>
+              {QUANT_SIGNALS.map((signal) => (
+                <li key={signal.id} className="border-b py-4" style={{ borderColor: INK.line }}>
+                  <p className="text-[14.5px] font-semibold" style={{ color: INK.bright }}>
+                    {signal.title}
+                  </p>
+                  <p className="mt-1 text-[13.5px] leading-[1.6]" style={{ color: INK.dim }}>
+                    {signal.detail}
+                  </p>
+                  {signal.projectId || signal.externalHref ? (
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                      {signal.projectId ? (
+                        <Link href={`/projects/${signal.projectId}`} className={ACTION} style={{ color: '#c7d9ff' }}>
+                          View project
+                          <ArrowUpRight size={12} aria-hidden="true" />
+                        </Link>
+                      ) : null}
+                      {signal.externalHref ? (
+                        <a href={signal.externalHref} target="_blank" rel="noopener noreferrer" className={ACTION} style={{ color: '#c7d9ff' }}>
+                          {signal.externalLabel ?? 'View proof'}
+                          <ArrowUpRight size={12} aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div id="research" className="scroll-mt-6">
+            <h3 className={LABEL} style={{ color: INK.dim }}>
+              Research
+            </h3>
+            <p className="mt-5 text-[14px] leading-[1.65]" style={{ color: INK.body }}>
+              {RESEARCH_SUMMARY}
+            </p>
+            <ul className="mt-5 border-t" style={{ borderColor: INK.line }}>
+              {RESEARCH.map((project) => (
+                <li key={project.id} className="border-b py-4" style={{ borderColor: INK.line }}>
+                  <p className="text-[14.5px] font-semibold" style={{ color: INK.bright }}>
+                    {project.name}
+                  </p>
+                  <p className="mt-1 font-mono text-[11.5px]" style={{ color: INK.dim }}>
+                    {project.period}
+                  </p>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.6]" style={{ color: INK.dim }}>
+                    {project.outcome}
+                  </p>
+                  <div className="mt-2">
+                    <Link href={`/projects/${project.id}`} className={ACTION} style={{ color: '#c7d9ff' }}>
+                      View project
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </Link>
                   </div>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </>

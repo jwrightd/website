@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 import { EXPERIENCE } from '@/data/experience';
-import { PROJECTS } from '@/data/projects';
 
 import About from './About';
 import { SectionHead } from './Command';
@@ -118,10 +117,10 @@ export default function SiteBody({ axis, year, leetcode }: Props) {
                   id="projects-h"
                   command="ls -l projects/"
                   title="Selected work"
-                  note={`${INDEX_PROJECTS.length} of ${PROJECTS.length} projects. Click a row for the story, or the arrow for the full write-up.`}
+                  note={`${INDEX_PROJECTS.length} projects. Click a row for the story, or the arrow for the full write-up.`}
                 />
                 <Link href="/projects" className="mb-8 text-[13px] font-semibold" style={{ color: '#c7d9ff' }}>
-                  All {PROJECTS.length} projects →
+                  All write-ups →
                 </Link>
               </div>
               <ProjectIndex />

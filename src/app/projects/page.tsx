@@ -19,6 +19,10 @@ const cardStyle = {
   background: 'rgba(255,255,255,0.025)',
 } as const;
 
+/** The ten in the home page's index, then the write-ups kept outside it. */
+const SELECTED = PROJECTS.filter((project) => project.featured);
+const MORE = PROJECTS.filter((project) => !project.featured);
+
 export default function ProjectsIndexPage() {
   return (
     <div style={{ background: 'var(--os-bg)', color: 'var(--os-text)', minHeight: '100vh' }}>
@@ -42,16 +46,28 @@ export default function ProjectsIndexPage() {
 
       <main className="mx-auto max-w-[1100px] px-6 py-12">
         <p className="font-mono text-[11px] tracking-[0.08em]" style={{ color: 'rgba(255,255,255,0.34)' }}>
-          all projects
+          projects
         </p>
         <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.02em]" style={{ color: 'rgba(255,255,255,0.92)' }}>
-          All {PROJECTS.length} projects
+          Selected projects
         </h1>
         <p className="mt-3 max-w-[640px] text-[15px] leading-[1.65]" style={{ color: 'rgba(255,255,255,0.54)' }}>
           A write-up for each: what it is, what was built, and what was measured, including the results that did not go to plan.
         </p>
 
-        <ProjectsIndexList projects={PROJECTS} />
+        <ProjectsIndexList projects={SELECTED} />
+
+        {MORE.length > 0 ? (
+          <section aria-labelledby="more-research" className="mt-14">
+            <h2 id="more-research" className="text-[20px] font-semibold tracking-[-0.01em]" style={{ color: 'rgba(255,255,255,0.9)' }}>
+              More research
+            </h2>
+            <p className="mt-2 max-w-[640px] text-[14px] leading-[1.65]" style={{ color: 'rgba(255,255,255,0.54)' }}>
+              Outside the ten above: a course study.
+            </p>
+            <ProjectsIndexList projects={MORE} titleAs="h3" />
+          </section>
+        ) : null}
       </main>
     </div>
   );
