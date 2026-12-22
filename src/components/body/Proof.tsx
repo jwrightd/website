@@ -21,13 +21,13 @@ const RESEARCH = RESEARCH_PROJECT_IDS.flatMap((id) => PROJECTS.filter((project) 
 export function Proof() {
   return (
     <>
-      <ul className="grid grid-cols-2 border-l border-t md:grid-cols-3" style={{ borderColor: INK.line }}>
+      <ul className="grid border-l border-t md:grid-cols-3" style={{ borderColor: INK.line }}>
         {FEATURED_STATS.map((stat) => (
           <li key={stat.id} className="border-b border-r px-5 py-6 md:px-6 md:py-7" style={{ borderColor: INK.line }}>
             <p className="text-[clamp(32px,3.6vw,52px)] font-semibold leading-none tracking-[-0.04em] tabular-nums" style={{ color: INK.bright }}>
               {stat.display}
             </p>
-            <p className="mt-3 text-[13px] leading-[1.5]" style={{ color: INK.dim }}>
+            <p className="mt-3 text-[14px] leading-[1.5]" style={{ color: INK.dim }}>
               {stat.label}
             </p>
           </li>
@@ -36,7 +36,7 @@ export function Proof() {
       {MORE_STATS.length > 0 ? (
         <ul className="mt-5 grid gap-x-10 gap-y-2.5 md:grid-cols-2">
           {MORE_STATS.map((stat) => (
-            <li key={stat.id} className="flex items-baseline gap-3 text-[12.5px] leading-[1.45]" style={{ color: INK.dim }}>
+            <li key={stat.id} className="flex items-baseline gap-3 text-[14px] leading-[1.45]" style={{ color: INK.dim }}>
               <span className="w-[86px] shrink-0 text-[15px] font-semibold tabular-nums" style={{ color: INK.body }}>
                 {stat.display}
               </span>
@@ -57,7 +57,7 @@ export function Proof() {
                 <p className="text-[15.5px] font-semibold" style={{ color: INK.bright }}>
                   {entry.label}
                 </p>
-                <p className="mt-1 text-[13.5px] leading-[1.6]" style={{ color: INK.dim }}>
+                <p className="mt-1 text-[14px] leading-[1.6]" style={{ color: INK.dim }}>
                   {entry.detail}
                 </p>
                 {entry.proofImage ? (
@@ -102,7 +102,7 @@ export function Proof() {
                   <p className="text-[14.5px] font-semibold" style={{ color: INK.bright }}>
                     {signal.title}
                   </p>
-                  <p className="mt-1 text-[13.5px] leading-[1.6]" style={{ color: INK.dim }}>
+                  <p className="mt-1 text-[14px] leading-[1.6]" style={{ color: INK.dim }}>
                     {signal.detail}
                   </p>
                   {signal.projectId || signal.externalHref ? (
@@ -142,8 +142,9 @@ export function Proof() {
                   <p className="mt-1 font-mono text-[11.5px]" style={{ color: INK.dim }}>
                     {project.period}
                   </p>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.6]" style={{ color: INK.dim }}>
-                    {project.outcome}
+                  <p className="mt-1.5 text-[14px] leading-[1.6]" style={{ color: INK.dim }}>
+                    {/* The ten above already gave their result, so here they say what they are. */}
+                    {project.featured ? project.summary : project.outcome}
                   </p>
                   <div className="mt-2">
                     <Link href={`/projects/${project.id}`} className={ACTION} style={{ color: '#c7d9ff' }}>
@@ -183,7 +184,7 @@ export function Background() {
                 {entry.location}
               </p>
               {entry.coursework?.length ? (
-                <p className="mt-2.5 text-[13.5px] leading-[1.65]" style={{ color: INK.dim }}>
+                <p className="mt-2.5 text-[14px] leading-[1.65]" style={{ color: INK.dim }}>
                   {entry.coursework.join(' · ')}
                 </p>
               ) : null}
@@ -201,7 +202,7 @@ export function Background() {
               <dt className="text-[13.5px] font-semibold" style={{ color: INK.body }}>
                 {group.category}
               </dt>
-              <dd className="mt-1 text-[13.5px] leading-[1.65]" style={{ color: INK.dim }}>
+              <dd className="mt-1 text-[14px] leading-[1.65]" style={{ color: INK.dim }}>
                 {group.items.join(' · ')}
               </dd>
             </div>

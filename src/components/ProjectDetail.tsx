@@ -47,7 +47,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           ))}
         </div>
 
-        <p className="mt-4 font-mono text-[11px]" style={{ color: 'rgba(255,255,255,0.36)' }}>
+        <p className="mt-4 font-mono text-[11px]" style={{ color: 'rgba(255,255,255,0.6)' }}>
           {project.category} · {project.status} · {project.period}
         </p>
         <h1 className="mt-2 text-[36px] font-semibold leading-[1.05] tracking-[-0.02em]" style={{ color: 'rgba(255,255,255,0.95)' }}>
@@ -62,7 +62,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             <ProjectMediaSurface project={project} sizes="(max-width: 900px) 100vw, 860px" priority />
             {/* A chart is shown whole and explained; a screenshot speaks for itself. */}
             {project.media[0].aspect && project.media[0].caption ? (
-              <figcaption className="border-t px-4 py-3 text-[12.5px] leading-[1.5]" style={{ borderColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.5)' }}>
+              <figcaption className="border-t px-4 py-3 text-[12.5px] leading-[1.5]" style={{ borderColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.62)' }}>
                 {project.media[0].caption}
               </figcaption>
             ) : null}
@@ -87,7 +87,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
         <div className="mt-8 flex flex-col gap-6">
           <section>
-            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.38)' }}>
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.6)' }}>
               Overview
             </h2>
             <p className="mt-2 text-[15px] leading-[1.7]" style={{ color: 'rgba(255,255,255,0.62)' }}>
@@ -97,7 +97,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
           {project.myContribution ? (
             <section>
-              <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.38)' }}>
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.6)' }}>
                 My contribution
               </h2>
               <p className="mt-2 text-[15px] leading-[1.7]" style={{ color: 'rgba(255,255,255,0.62)' }}>
@@ -107,7 +107,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           ) : null}
 
           <section>
-            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.38)' }}>
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.6)' }}>
               Problem
             </h2>
             <p className="mt-2 text-[15px] leading-[1.7]" style={{ color: 'rgba(255,255,255,0.62)' }}>
@@ -116,7 +116,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           </section>
 
           <section>
-            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.38)' }}>
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.6)' }}>
               Approach
             </h2>
             <ul className="mt-2 flex flex-col gap-2">
@@ -130,7 +130,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           </section>
 
           <section>
-            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.38)' }}>
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.6)' }}>
               Result
             </h2>
             <p className="mt-2 text-[15px] leading-[1.7]" style={{ color: 'rgba(255,255,255,0.62)' }}>
@@ -146,7 +146,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
                     <Image src={item.src} alt={item.alt} fill sizes="(max-width: 900px) 100vw, 860px" className="object-cover" />
                   </div>
                   {item.caption ? (
-                    <figcaption className="px-4 py-3 text-[12.5px] leading-[1.5]" style={{ color: 'rgba(255,255,255,0.44)' }}>
+                    <figcaption className="px-4 py-3 text-[12.5px] leading-[1.5]" style={{ color: 'rgba(255,255,255,0.62)' }}>
                       {item.caption}
                     </figcaption>
                   ) : null}
@@ -156,7 +156,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           ) : null}
 
           <section>
-            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.38)' }}>
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'rgba(255,255,255,0.6)' }}>
               Stack
             </h2>
             <div className="mt-3 flex flex-wrap gap-2">

@@ -252,7 +252,7 @@ export default function DeskHero() {
                     >
                       New game
                     </button>
-                    <span ref={techRef} className="max-sm:hidden" style={{ color: 'rgba(255,255,255,0.4)' }}>
+                    <span ref={techRef} className="max-sm:hidden" style={{ color: 'rgba(255,255,255,0.6)' }}>
                       Apex · C++ → WebAssembly · in this tab
                     </span>
                   </div>

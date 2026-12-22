@@ -39,7 +39,7 @@ export default function StaticSite() {
           leetcode={
             LEETCODE_SECTION_ENABLED ? (
               <>
-                <h3 className="pb-5 font-mono text-[11.5px] uppercase tracking-[0.14em]" style={{ color: 'rgba(255,255,255,0.44)' }}>
+                <h3 className="pb-5 font-mono text-[11.5px] uppercase tracking-[0.14em]" style={{ color: 'rgba(255,255,255,0.62)' }}>
                   LeetCode progress
                 </h3>
                 <SimpleLeetCodeSection />

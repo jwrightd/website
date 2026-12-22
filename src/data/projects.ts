@@ -12,6 +12,7 @@ export const PROJECTS: Project[] = [
     id: 'stingar-honeypot',
     name: 'Adaptive Honeypot for STINGAR',
     shortName: 'STINGAR Honeypot',
+    what: 'A decoy that gives attackers believable answers, across 7 protocols',
     period: 'Forewarned · May 2026 – Present',
     category: 'Security infrastructure',
     status: 'Deployed on Duke’s network',
@@ -45,6 +46,7 @@ export const PROJECTS: Project[] = [
     id: 'apex',
     name: 'Apex Chess Engine',
     shortName: 'Apex',
+    what: 'A chess engine written from scratch in C++',
     period: '2026',
     category: 'Chess engine',
     status: 'Built from scratch',
@@ -78,6 +80,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kalshi-rfq',
     name: 'Kalshi RFQ Bot',
+    what: 'Prices and trades multi-leg contracts on a prediction market',
     period: 'May 2026 – June 2026',
     category: 'Real-money trading system',
     status: 'Concluded, postmortem written',
@@ -112,6 +115,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'mingl',
     name: 'MINGL',
+    what: 'An open-source Python package for studying how tissue is organized',
     period: 'Hickey Lab · September 2025 – Present',
     category: 'Spatial-omics package',
     status: 'Preprint under peer review',
@@ -151,6 +155,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'saynario',
     name: 'Saynario',
+    what: 'A voice app for practicing a language through live roleplay',
     period: 'April 2026',
     category: 'Voice language app',
     status: 'HackPrinceton 2026 prize winner',
@@ -188,6 +193,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'datacrawl',
     name: 'DataCrawl',
+    what: 'A team app that turns plain-English requests into financial datasets',
     period: 'March 2026',
     category: 'Multi-agent data app',
     status: 'HackDuke 2026 prize winner',
@@ -228,6 +234,7 @@ export const PROJECTS: Project[] = [
     id: 'no-limit-poker',
     name: 'No Limit Poker Bot',
     shortName: 'No Limit Bot',
+    what: 'A poker bot for a tournament run by Sequoia, Citadel Securities and OpenAI',
     period: 'November 2026',
     category: 'Tournament poker bot',
     status: '51st of 231 teams',
@@ -262,6 +269,7 @@ export const PROJECTS: Project[] = [
     id: 'adni-ncde',
     name: 'Alzheimer’s Forecasting with Neural CDEs',
     shortName: 'Alzheimer’s NCDE',
+    what: 'Forecasts Alzheimer’s patients’ cognitive scores from irregular visits',
     period: 'Duke Applied Machine Learning',
     category: 'Clinical forecasting model',
     status: 'Benchmarked against linear and LSTM baselines',
@@ -294,6 +302,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'clash-rl',
     name: 'clash-rl',
+    what: 'Reads a game base from a screenshot, then plans the attack',
     period: 'December 2026',
     category: 'Game AI research',
     status: 'Simulator, parser and planner',
@@ -327,6 +336,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'chessvision',
     name: 'ChessVision',
+    what: 'Turns footage of an over-the-board chess game into a digital record',
     period: 'TJHSST Computer Systems Lab · 2024 – 2025',
     category: 'Computer vision system',
     status: 'Co-built student research',
@@ -366,6 +376,7 @@ export const PROJECTS: Project[] = [
     id: 'kmeans-pca',
     name: 'K-Means and the PCA Lower Bound',
     shortName: 'K-Means and PCA',
+    what: 'Tests how close the PCA lower bound comes to the k-means score',
     period: 'December 2026',
     category: 'Clustering study',
     status: 'Math 465 final report',

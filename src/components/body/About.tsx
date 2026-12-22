@@ -62,7 +62,7 @@ export default function About() {
           <p className="text-[19px] font-semibold tracking-[-0.01em]" style={{ color: INK.bright }}>
             23,400+ connections/s
           </p>
-          <p className="mt-1.5 text-[13.5px] leading-[1.55]" style={{ color: INK.dim }}>
+          <p className="mt-1.5 text-[14px] leading-[1.55]" style={{ color: INK.dim }}>
             Burst throughput through a Rust acceptor for the{' '}
             <Link href="/projects/stingar-honeypot" className={link} style={{ color: '#c7d9ff' }}>
               STINGAR honeypot
@@ -74,7 +74,7 @@ export default function About() {
           <p className="text-[19px] font-semibold tracking-[-0.01em]" style={{ color: INK.bright }}>
             Second author, bioRxiv
           </p>
-          <p className="mt-1.5 text-[13.5px] leading-[1.55]" style={{ color: INK.dim }}>
+          <p className="mt-1.5 text-[14px] leading-[1.55]" style={{ color: INK.dim }}>
             <Link href="/projects/mingl" className={link} style={{ color: '#c7d9ff' }}>
               MINGL
             </Link>
@@ -85,7 +85,7 @@ export default function About() {
           <p className="text-[19px] font-semibold tracking-[-0.01em]" style={{ color: INK.bright }}>
             USCF Candidate Master
           </p>
-          <p className="mt-1.5 text-[13.5px] leading-[1.55]" style={{ color: INK.dim }}>
+          <p className="mt-1.5 text-[14px] leading-[1.55]" style={{ color: INK.dim }}>
             <a href={LICHESS_RAPID_URL} target="_blank" rel="noopener noreferrer" className={link} style={{ color: '#c7d9ff' }}>
               Peaked in the top 100 in the world in Lichess rapid (2538)
             </a>{' '}

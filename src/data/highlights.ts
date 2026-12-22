@@ -18,36 +18,22 @@ export const HERO_PROOF = 'Incoming Palantir intern · SWE intern at Forewarned 
 export const TAGLINE =
   'A honeypot that takes about 3,500 hits a day, a chess engine written from scratch, and a co-developed open-source package behind a bioRxiv preprint.';
 
-/** "By the numbers": proof points a reader can take in at a glance. Every figure is from the resume. */
+/**
+ * "By the numbers", for the Proof section: figures the rest of the home page does not already give.
+ * The honeypot's throughput, Apex's speed, MINGL's accuracy and the prizes are told where the work is.
+ * Every figure is from the resume.
+ */
 export const STATS: Stat[] = [
   {
-    id: 'acceptor',
-    display: '23,400+',
-    label: 'Burst connections/s through a Rust acceptor, up from 3,600, with failures cut from 40% to 0 · STINGAR honeypot',
+    id: 'lookup',
+    display: '10 µs',
+    label: 'Per-command lookups, down from 10 ms, after parsing handlers once and indexing them · STINGAR honeypot',
     featured: true,
   },
   {
-    id: 'no-llm',
-    display: '87.4%',
-    label: 'Of a replayed attack workload served with no LLM call · STINGAR honeypot',
-    featured: true,
-  },
-  {
-    id: 'apex-nps',
-    display: '37.4M',
-    label: 'Nodes/s on 14 threads, scaled from 5.5M · Apex chess engine',
-    featured: true,
-  },
-  {
-    id: 'mingl-accuracy',
-    display: '62 → 82%',
-    label: 'Held-out neighborhood-recovery accuracy on 646K cells · MINGL',
-    featured: true,
-  },
-  {
-    id: 'hackathons',
-    display: '2',
-    label: 'Hackathon prizes · Best Use of ElevenLabs at HackPrinceton 2026 (Saynario), Best Use of Solana at HackDuke 2026 (DataCrawl, a team app)',
+    id: 'apex-threads',
+    display: '+255 Elo',
+    label: '8 search threads against 1, ±76 over 80 games · Apex chess engine',
     featured: true,
   },
   {
@@ -56,9 +42,6 @@ export const STATS: Stat[] = [
     label: 'GPA · Mathematics and Computer Science, Duke',
     featured: true,
   },
-  // Only figures the columns below do not already state: the trades, the tournament placing and the chess rankings live there.
-  { id: 'honeypot-hits', display: '3,500', label: 'Hits a day, with about 1,000 deployments · STINGAR honeypot' },
-  { id: 'chessvision-map', display: '97.8%', label: 'mAP across 14 classes, YOLOv11 piece detector · ChessVision, co-built' },
   { id: 'leetcode', display: '460+', label: 'LeetCode problems solved' },
   { id: 'zetamac', display: '134', label: 'Zetamac arithmetic high score' },
 ];

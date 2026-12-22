@@ -26,7 +26,6 @@ export const metadata: Metadata = {
     'quantitative',
     'portfolio',
   ],
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: SITE_URL,

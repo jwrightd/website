@@ -37,14 +37,14 @@ export function ProjectsIndexList({ projects, titleAs: Title = 'h2' }: ProjectsI
                 >
                   {project.proof}
                 </span>
-                <span className="text-[11.5px]" style={{ color: 'rgba(255,255,255,0.36)' }}>
+                <span className="text-[11.5px]" style={{ color: 'rgba(255,255,255,0.6)' }}>
                   {project.category}
                 </span>
               </div>
               <Title className="mt-3 text-[17px] font-semibold" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 {project.name}
               </Title>
-              <p className="mt-2 text-[13px] leading-[1.6]" style={{ color: 'rgba(255,255,255,0.56)' }}>
+              <p className="mt-2 text-[14px] leading-[1.6]" style={{ color: 'rgba(255,255,255,0.68)' }}>
                 {project.outcome}
               </p>
               <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-semibold" style={{ color: '#c7d9ff' }}>

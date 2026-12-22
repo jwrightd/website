@@ -1,6 +1,6 @@
 /**
- * The research work, in the order the page lists it. Each row shows the
- * project's own outcome line, so this file states no figure of its own.
+ * The research work, in the order the page lists it. Each row shows a line from
+ * the project itself, so this file states no figure of its own.
  * K-means/PCA is here and on the projects page only: it is not one of the ten
  * in the home page's index.
  */

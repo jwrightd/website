@@ -73,7 +73,7 @@ function Detail({ project }: { project: Project }) {
 }
 
 /**
- * Every project as one row of large type with the figure that matters. Pointing
+ * Every project as one row: its name in large type, what it is, and the figure that matters. Pointing
  * at a row dims the rest and shows its picture; clicking opens the story in
  * place; the arrow at the end of each row is a plain link to the full write-up,
  * so nothing here depends on hover.
@@ -125,13 +125,18 @@ export default function ProjectIndex() {
                   <span className="font-mono text-[12px]" style={{ color: INK.faint }}>
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span
-                    className="truncate text-[clamp(24px,2.9vw,42px)] font-semibold leading-[1.1] tracking-[-0.03em] transition-transform duration-300 ease-out md:group-hover:translate-x-2"
-                    style={{ color: INK.bright }}
-                  >
-                    {shortName(project)}
+                  <span className="min-w-0">
+                    <span
+                      className="block truncate text-[clamp(24px,2.9vw,42px)] font-semibold leading-[1.1] tracking-[-0.03em] transition-transform duration-300 ease-out md:group-hover:translate-x-2"
+                      style={{ color: INK.bright }}
+                    >
+                      {shortName(project)}
+                    </span>
+                    <span className="mt-1.5 block text-[14.5px] leading-[1.45]" style={{ color: INK.body }}>
+                      {project.what}
+                    </span>
                   </span>
-                  <span className="text-[13.5px] leading-[1.45] max-md:col-start-2">
+                  <span className="text-[14px] leading-[1.45] max-md:col-start-2">
                     <span className="font-semibold" style={{ color: TONE[project.proofTone] }}>
                       {top.figure}
                     </span>

@@ -14,6 +14,7 @@ const cardStyle = {
 /** Everything, for the phone menu: on a phone there is no rail, so this is the page's navigation. */
 const NAV_LINKS: ReadonlyArray<{ href: string; label: string; external: boolean }> = [
   { href: PROFILE.resumeHref, label: 'Resume', external: true },
+  { href: '/#experience', label: 'Experience', external: false },
   { href: '/#projects', label: 'Projects', external: false },
   { href: '/#quant', label: 'Quant / ML', external: false },
   { href: '/#research', label: 'Research', external: false },
@@ -25,12 +26,13 @@ const NAV_LINKS: ReadonlyArray<{ href: string; label: string; external: boolean 
 
 /**
  * On a computer the header carries only what has to be in reach from anywhere:
- * the work, the one other page, and how to get in touch. The sections, GitHub
- * and LinkedIn are in the rail and the ending of the page itself.
+ * the jobs, the work, and how to get in touch. The other sections, GitHub and
+ * LinkedIn are in the rail and the ending of the page itself, and so is the
+ * chess film at /story.
  */
-const QUIET_LINKS: ReadonlyArray<{ href: string; label: string; page?: boolean }> = [
+const QUIET_LINKS: ReadonlyArray<{ href: string; label: string }> = [
+  { href: '/#experience', label: 'Experience' },
   { href: '/#projects', label: 'Projects' },
-  { href: '/story', label: 'Story', page: true },
   { href: '/#contact', label: 'Contact' },
 ];
 const quiet = 'px-2.5 py-1.5 text-[13px] transition-colors hover:text-white';
@@ -69,17 +71,11 @@ export default function SimpleSiteHeader() {
 
         <div className="flex items-center gap-2">
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Quick links" style={{ color: 'rgba(255,255,255,0.66)' }}>
-            {QUIET_LINKS.map((link) =>
-              link.page ? (
-                <Link key={link.href} href={link.href} className={quiet}>
-                  {link.label}
-                </Link>
-              ) : (
-                <a key={link.href} href={link.href} className={quiet}>
-                  {link.label}
-                </a>
-              ),
-            )}
+            {QUIET_LINKS.map((link) => (
+              <a key={link.href} href={link.href} className={quiet}>
+                {link.label}
+              </a>
+            ))}
             <a
               href={PROFILE.resumeHref}
               target="_blank"

@@ -159,14 +159,14 @@ export default function Roles({ axis }: { axis: number }) {
                     </>
                   )}
                 </div>
-                <p className="mt-4 max-w-[680px] text-[14.5px] leading-[1.65]" style={{ color: INK.body }}>
+                <p className="mt-4 max-w-[680px] text-[15px] leading-[1.65]" style={{ color: INK.body }}>
                   {role.focus}
                 </p>
                 {role.highlights?.length ? (
                   <ul className="mt-3 flex flex-col gap-1.5">
                     {role.highlights.map((item) => (
-                      <li key={item} className="flex gap-3 text-[13.5px] leading-[1.55]" style={{ color: INK.dim }}>
-                        <span className="mt-[9px] h-px w-3 shrink-0" style={{ background: '#86b4ff' }} aria-hidden="true" />
+                      <li key={item} className="flex gap-3 text-[14px] leading-[1.6]" style={{ color: INK.dim }}>
+                        <span className="mt-[11px] h-px w-3 shrink-0" style={{ background: '#86b4ff' }} aria-hidden="true" />
                         {item}
                       </li>
                     ))}

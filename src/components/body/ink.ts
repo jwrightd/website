@@ -10,9 +10,10 @@ export const ACCENT = '#86b4ff';
 
 export const INK = {
   bright: 'rgba(255,255,255,0.94)',
-  body: 'rgba(255,255,255,0.66)',
-  dim: 'rgba(255,255,255,0.44)',
-  faint: 'rgba(255,255,255,0.26)',
+  // Every step of grey that carries words clears 4.5:1 on the page and on the ending.
+  body: 'rgba(255,255,255,0.78)',
+  dim: 'rgba(255,255,255,0.64)',
+  faint: 'rgba(255,255,255,0.52)',
   line: 'rgba(255,255,255,0.09)',
 } as const;
 

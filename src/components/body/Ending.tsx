@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 
 import { PROFILE } from '@/data/profile';
@@ -104,7 +105,10 @@ export default function Ending({ game, year }: { game: ContinuedGame; year: numb
           </a>
         </div>
         <p className="mt-10 text-[12px]" style={{ color: INK.faint }}>
-          © {year} {PROFILE.name} · {PROFILE.email}
+          © {year} {PROFILE.name} ·{' '}
+          <Link href="/story" className="underline decoration-[rgba(255,255,255,0.3)] underline-offset-[3px] hover:text-white">
+            The same work as a chess film
+          </Link>
         </p>
       </div>
 

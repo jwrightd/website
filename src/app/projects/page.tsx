@@ -1,18 +1,16 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PROJECTS } from '@/data/projects';
 import { ProjectsIndexList } from '@/components/ProjectsIndexList';
+import { pageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Projects',
+  path: '/projects',
   description:
     'Software engineering, machine learning, quantitative and research projects by James Wright, each with a write-up of what was built and what was measured.',
-  openGraph: {
-    title: 'Projects — James Wright',
-    description:
-      'Systems, research, trading and hackathon projects, each with a write-up.',
-  },
-};
+  shareDescription: 'Systems, research, trading and hackathon projects, each with a write-up.',
+  image: '/opengraph-image',
+});
 
 const cardStyle = {
   borderColor: 'rgba(255,255,255,0.08)',
@@ -45,13 +43,13 @@ export default function ProjectsIndexPage() {
       </header>
 
       <main className="mx-auto max-w-[1100px] px-6 py-12">
-        <p className="font-mono text-[11px] tracking-[0.08em]" style={{ color: 'rgba(255,255,255,0.34)' }}>
+        <p className="font-mono text-[11px] tracking-[0.08em]" style={{ color: 'rgba(255,255,255,0.6)' }}>
           projects
         </p>
         <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.02em]" style={{ color: 'rgba(255,255,255,0.92)' }}>
           Selected projects
         </h1>
-        <p className="mt-3 max-w-[640px] text-[15px] leading-[1.65]" style={{ color: 'rgba(255,255,255,0.54)' }}>
+        <p className="mt-3 max-w-[640px] text-[15px] leading-[1.65]" style={{ color: 'rgba(255,255,255,0.68)' }}>
           A write-up for each: what it is, what was built, and what was measured, including the results that did not go to plan.
         </p>
 
@@ -62,7 +60,7 @@ export default function ProjectsIndexPage() {
             <h2 id="more-research" className="text-[20px] font-semibold tracking-[-0.01em]" style={{ color: 'rgba(255,255,255,0.9)' }}>
               More research
             </h2>
-            <p className="mt-2 max-w-[640px] text-[14px] leading-[1.65]" style={{ color: 'rgba(255,255,255,0.54)' }}>
+            <p className="mt-2 max-w-[640px] text-[14px] leading-[1.65]" style={{ color: 'rgba(255,255,255,0.68)' }}>
               Outside the ten above: a course study.
             </p>
             <ProjectsIndexList projects={MORE} titleAs="h3" />

@@ -33,6 +33,8 @@ export interface Project {
   name: string;
   /** A name short enough for the display type of the home page's index. */
   shortName?: string;
+  /** What it is, in one plain line, for a reader who has never heard of it. */
+  what: string;
   /** When it was built, as the resume dates it. */
   period: string;
   category: string;

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProjectDetail from '@/components/ProjectDetail';
 import { PROJECTS } from '@/data/projects';
+import { pageMetadata } from '@/lib/page-metadata';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -16,14 +17,12 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = PROJECTS.find((entry) => entry.id === slug);
   if (!project) return {};
 
-  return {
+  return pageMetadata({
     title: project.name,
     description: project.summary,
-    openGraph: {
-      title: `${project.name} — James Wright`,
-      description: project.outcome,
-    },
-  };
+    path: `/projects/${project.id}`,
+    shareDescription: project.outcome,
+  });
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

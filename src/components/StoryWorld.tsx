@@ -163,8 +163,14 @@ export default function StoryWorld({ embedded = false }: { embedded?: boolean })
       style={{
         ['--sw-bg' as string]: '#0f0f11',
         ['--sw-ink' as string]: 'rgba(255,255,255,0.85)',
-        ['--sw-ink-soft' as string]: 'rgba(255,255,255,0.48)',
+        ['--sw-ink-soft' as string]: 'rgba(255,255,255,0.72)',
         ['--sw-accent' as string]: '#4f8ef7',
+        // The engine draws for a light page unless told otherwise.
+        ['--sw-panel' as string]: 'rgba(12,14,20,0.78)',
+        ['--sw-tag-ink' as string]: '#dbe7ff',
+        ['--sw-tag-bg' as string]: 'rgba(20,28,46,0.82)',
+        ['--sw-on-ink' as string]: '#08101f',
+        ['--sw-on-accent' as string]: '#08101f',
       }}
     />
   );

@@ -22,7 +22,7 @@ export type Line = Seg[];
 
 export const TONES: Record<Tone, string> = {
   text: 'rgba(226,232,245,0.84)',
-  dim: 'rgba(226,232,245,0.48)',
+  dim: 'rgba(226,232,245,0.62)',
   bright: '#ffffff',
   accent: '#86b4ff',
   good: '#7fe3ad',

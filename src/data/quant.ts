@@ -28,14 +28,14 @@ export const QUANT_SIGNALS: QuantSignal[] = [
     id: 'no-limit',
     title: 'Poker strategy, with bidding under a 1 ms limit',
     detail:
-      'For the No Limit bot tournament: Nash push/fold strategies with tournament-equity payoffs for 2 to 8 players and 15 stack sizes, and flop-auction bidding at a 0.46 ms median per turn under a 1 ms limit. Placed 51st of 231 teams, with one teammate.',
+      'For the No Limit bot tournament: Nash push/fold strategies with tournament-equity payoffs for 2 to 8 players and 15 stack sizes, and flop-auction bidding at a 0.46 ms median per turn under a 1 ms limit. Built with one teammate.',
     projectId: 'no-limit-poker',
   },
   {
     id: 'apex',
     title: 'Search and evaluation',
     detail:
-      'Apex, a chess engine written from scratch: 37.4M nodes/s on 14 threads, and about 160 Elo from search changes, each kept only after a 500 to 600 game match.',
+      'Apex, a chess engine written from scratch: about 160 Elo from search changes, each kept only after a 500 to 600 game match, and a neural evaluation trained on 5.3M self-play positions.',
     projectId: 'apex',
   },
 ];
