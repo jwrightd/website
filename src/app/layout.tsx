@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/react';
+import { AGENT_COMMENT } from '@/data/agents';
 import { PROFILE } from '@/data/profile';
 import { POSITIONING } from '@/data/highlights';
 import './globals.css';
@@ -91,6 +92,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className="font-sans antialiased bg-[#080b14]">
+        {/* React cannot render an HTML comment by itself, hence the empty wrapper. */}
+        <div hidden dangerouslySetInnerHTML={{ __html: AGENT_COMMENT }} />
         <script dangerouslySetInnerHTML={{ __html: SCRIPTED_BOOTSTRAP }} />
         <script
           type="application/ld+json"

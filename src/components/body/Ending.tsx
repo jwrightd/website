@@ -108,7 +108,11 @@ export default function Ending({ game, year }: { game: ContinuedGame; year: numb
           © {year} {PROFILE.name} ·{' '}
           <Link href="/story" className="underline decoration-[rgba(255,255,255,0.3)] underline-offset-[3px] hover:text-white">
             The same work as a chess film
-          </Link>
+          </Link>{' '}
+          ·{' '}
+          <a href="/llms.txt" className="underline decoration-[rgba(255,255,255,0.3)] underline-offset-[3px] hover:text-white">
+            AI agents, read this first
+          </a>
         </p>
       </div>
 
